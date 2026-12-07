@@ -4,466 +4,909 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpecLab · Plataforma Universitaria de Espectroscopia Analítica (IR, RMN y Masas)</title>
-  <meta name="description" content="Plataforma interactiva universitaria para aprender elucidación estructural en Química Orgánica: 64 moléculas con estructuras SVG, FT-IR, 1H-RMN con intercambio D2O, 13C-RMN, COSY, HSQC y EM-EI." />
-  <meta name="keywords" content="espectroscopia, quimica organica, RMN, IR, FT-IR, espectrometria de masas, elucidacion estructural, universidad, COSY, HSQC, D2O" />
+  <meta name="description" content="Plataforma interactiva universitaria de elucidación estructural: FT-IR, 1H-RMN, 13C-RMN, 2D HSQC y EM." />
   <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C2331'/%3E%3Cpolygon points='32,12 49,22 49,42 32,52 15,42 15,22' fill='none' stroke='%23E2A03F' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23AA151B'/%3E%3C/svg%3E" />
   <style>
-    :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --surface-alt: #F3EFEA;
-      --border: #E2DCD2;
-      --text: #1C2331;
-      --muted: #5C6470;
-      --crimson: #AA151B;
-      --crimson-soft: #FDF2F2;
-      --gold: #D49B00;
-      --gold-soft: #FEF9E7;
-      --indigo: #1E3A8A;
-      --indigo-soft: #EFF6FF;
-      --emerald: #0F766E;
-      --emerald-soft: #F0FDFA;
-      --radius: 10px;
-      --shadow: 0 2px 12px rgba(28, 35, 49, 0.06);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-
-    /* Header & Navigation */
-    header {
-      background: var(--text);
-      color: #FFF;
-      border-bottom: 3px solid var(--crimson);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    }
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      cursor: pointer;
-    }
-    .brand-badge {
-      background: var(--crimson);
-      color: #FFF;
-      font-weight: 800;
-      padding: 0.35rem 0.6rem;
-      border-radius: 7px;
-      letter-spacing: 0.5px;
-      font-size: 1rem;
-    }
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.2px;
-    }
-    .brand-sub {
-      font-size: 0.75rem;
-      color: #CBD5E1;
-      display: block;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #E2E8F0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 0.48rem 0.85rem;
-      border-radius: 7px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFF;
-    }
-    .nav-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #FFF;
-      box-shadow: 0 2px 8px rgba(170, 21, 27, 0.45);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
-    }
-    .tab-section {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-    .tab-section.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Grids */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.25rem;
-    }
-    .hero {
-      background: linear-gradient(135deg, #1C2331 0%, #2C364B 100%);
-      color: #FFF;
-      border-radius: 14px;
-      padding: 2.2rem 2rem;
-      margin-bottom: 1.5rem;
-      border-left: 6px solid var(--gold);
-    }
-    .hero h1 {
-      font-size: 1.85rem;
-      margin-bottom: 0.6rem;
-      line-height: 1.25;
-    }
-    .hero p {
-      color: #E2E8F0;
-      max-width: 780px;
-      margin-bottom: 1.25rem;
-      font-size: 1rem;
-    }
-    .btn-primary {
-      background: var(--crimson);
-      color: #FFF;
-      border: none;
-      padding: 0.65rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.18s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .btn-primary:hover { background: #8B1015; }
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .btn-secondary:hover { background: #E6E0D6; }
-    .btn-secondary.active-toggle {
-      background: var(--indigo);
-      color: #FFF;
-      border-color: var(--indigo);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 1.5rem;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .stat-pill {
-      display: inline-block;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .pill-crimson { background: var(--crimson-soft); color: var(--crimson); }
-    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
-    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .pill-gold { background: var(--gold-soft); color: #9A6B00; }
-
-    /* Trainer Controls & Spectrum Layout */
-    .trainer-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      padding: 1rem 1.2rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      margin-bottom: 1.2rem;
-    }
-    .control-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    select, input[type="text"] {
-      padding: 0.48rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 0.9rem;
-      background: #FFF;
-      color: var(--text);
-    }
-
-    .spec-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.6rem;
-    }
-    .spec-tab-btn {
-      padding: 0.45rem 0.9rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .spec-tab-btn.active {
-      background: var(--indigo);
-      color: #FFF;
-      border-color: var(--indigo);
-    }
-
-    .spectrum-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      position: relative;
-      overflow-x: auto;
-    }
-    svg.spectrum-svg {
-      width: 100%;
-      min-width: 640px;
-      height: 310px;
-      display: block;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 0.75rem;
-    }
-    .data-table th, .data-table td {
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.7rem;
-      text-align: left;
-    }
-    .data-table th {
-      background: var(--surface-alt);
-      font-weight: 700;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.85rem;
-    }
-    .option-card {
-      border: 2px solid var(--border);
-      border-radius: 9px;
-      padding: 0.75rem;
-      cursor: pointer;
-      background: #FFF;
-      transition: all 0.16s;
-      text-align: center;
-    }
-    .option-card:hover {
-      border-color: var(--indigo);
-      background: var(--indigo-soft);
-    }
-    .option-card.correct {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-    }
-    .option-card.wrong {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
-    }
-
-    .feedback-banner {
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      display: none;
-    }
-    .feedback-banner.show { display: block; }
-    .feedback-ok { background: var(--emerald-soft); border: 1px solid var(--emerald); color: #064E3B; }
-    .feedback-err { background: var(--crimson-soft); border: 1px solid var(--crimson); color: #7F1D1D; }
-
-    /* Simulator */
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin: 0.75rem 0;
-    }
-    input[type="range"] { flex: 1; accent-color: var(--crimson); }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--muted);
-      font-size: 0.84rem;
-      border-top: 1px solid var(--border);
-      margin-top: 2rem;
-    }
+    :root { --bg:#FAF8F5; --surface:#FFFFFF; --surface-alt:#F3EFEA; --border:#E2DCD2; --text:#1C2331; --muted:#5C6470; --crimson:#AA151B; --crimson-soft:#FDF2F2; --gold-soft:#FEF9E7; --indigo:#1E3A8A; --emerald:#0F766E; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+    .nav-wrap { max-width:1200px; margin:0 auto; padding:0.75rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; }
+    .brand { font-weight:800; font-size:1.15rem; color:var(--crimson); display:flex; align-items:center; gap:0.5rem; }
+    .brand span { color:var(--text); font-size:0.82rem; background:var(--surface-alt); padding:0.2rem 0.5rem; border-radius:6px; }
+    .nav-tabs { display:flex; flex-wrap:wrap; gap:0.35rem; }
+    .nav-btn { background:transparent; border:none; padding:0.45rem 0.85rem; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; color:var(--muted); }
+    .nav-btn:hover { background:var(--surface-alt); color:var(--text); }
+    .nav-btn.active { background:var(--crimson); color:#FFF; }
+    main { max-width:1200px; margin:1.25rem auto; padding:0 1.25rem 3rem; }
+    .tab-section { display:none; }
+    .tab-section.active { display:block; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1.15rem; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .hero { background:linear-gradient(135deg,#FFF 0%,#FDF2F2 100%); border-left:5px solid var(--crimson); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+    .btn-primary { background:var(--crimson); color:#FFF; border:none; padding:0.55rem 1rem; border-radius:8px; font-weight:700; cursor:pointer; }
+    .btn-secondary { background:var(--surface-alt); color:var(--text); border:1px solid var(--border); padding:0.48rem 0.85rem; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.85rem; }
+    .btn-secondary.active-toggle { background:var(--crimson-soft); border-color:var(--crimson); color:var(--crimson); }
+    .toolbar { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+    select, input[type="number"] { padding:0.48rem 0.7rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); font-size:0.88rem; }
+    .badge { display:inline-block; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.78rem; font-weight:700; background:var(--gold-soft); color:#855800; }
+    .badge-crimson { background:var(--crimson-soft); color:var(--crimson); }
+    .meta-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.75rem; background:var(--surface-alt); padding:0.8rem; border-radius:8px; margin:0.8rem 0; }
+    .meta-item span { display:block; font-size:0.74rem; color:var(--muted); text-transform:uppercase; font-weight:700; }
+    .spec-tabs { display:flex; flex-wrap:wrap; gap:0.4rem; border-bottom:1px solid var(--border); padding-bottom:0.6rem; margin-bottom:0.9rem; }
+    .spec-tab-btn { background:var(--surface-alt); border:1px solid var(--border); padding:0.42rem 0.8rem; border-radius:7px; font-weight:700; font-size:0.84rem; cursor:pointer; }
+    .spec-tab-btn.active { background:var(--indigo); color:#FFF; border-color:var(--indigo); }
+    .spectrum-svg { width:100%; height:auto; max-height:310px; display:block; }
+    .data-table { width:100%; border-collapse:collapse; margin-top:0.8rem; font-size:0.86rem; }
+    .data-table th, .data-table td { border:1px solid var(--border); padding:0.48rem 0.65rem; text-align:left; }
+    .data-table th { background:var(--surface-alt); }
+    .options-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.8rem; margin-top:0.9rem; }
+    .option-card { border:2px solid var(--border); border-radius:10px; padding:0.7rem; text-align:center; cursor:pointer; background:var(--surface); }
+    .option-card:hover { border-color:var(--indigo); }
+    .option-card.correct { border-color:var(--emerald); background:#ECFDF5; }
+    .option-card.wrong { border-color:var(--crimson); background:var(--crimson-soft); }
+    .feedback-banner { margin-top:0.8rem; padding:0.7rem 0.95rem; border-radius:8px; font-weight:700; display:none; }
+    .feedback-banner.show { display:block; }
+    .feedback-ok { background:#ECFDF5; color:#065F46; }
+    .feedback-err { background:var(--crimson-soft); color:var(--crimson); }
   </style>
 </head>
 <body>
-
 <header>
-  <div class="nav-container">
-    <div class="brand" onclick="switchMainTab('inicio')">
-      <span class="brand-badge">SpecLab</span>
-      <div>
-        <span class="brand-title">Espectroscopia Analítica Universitaria</span>
-        <span class="brand-sub">FT-IR · ¹H/¹³C-RMN · COSY/HSQC · EM-EI · 64 Moléculas SVG</span>
-      </div>
-    </div>
-    <nav id="mainNav">
+  <div class="nav-wrap">
+    <div class="brand">SpecLab <span>Espectroscopia Analítica · 64 Compuestos</span></div>
+    <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="inicio" onclick="switchMainTab('inicio')">Inicio</button>
       <button class="nav-btn" data-tab="entrenador" onclick="switchMainTab('entrenador')">Entrenador (64)</button>
       <button class="nav-btn" data-tab="simulador" onclick="switchMainTab('simulador')">Simulador IR</button>
-      <button class="nav-btn" data-tab="teoria" onclick="switchMainTab('teoria')">Guía de Elucidación</button>
-      <button class="nav-btn" data-tab="taller" onclick="switchMainTab('taller')">Taller de Cálculo IHD</button>
+      <button class="nav-btn" data-tab="guia" onclick="switchMainTab('guia')">Guía de Elucidación</button>
+      <button class="nav-btn" data-tab="taller" onclick="switchMainTab('taller')">Taller IHD y Masas</button>
     </nav>
   </div>
 </header>
-
 <main>
-  <!-- ==================== TAB 1: INICIO ==================== -->
   <section id="tab-inicio" class="tab-section active">
-    <div class="hero">
-      <span class="stat-pill pill-gold">Plataforma Interactiva de Química Orgánica</span>
-      <h1>Elucidación Estructural Combinada: IR, RMN 1D/2D y Masas</h1>
-      <p>Practica la determinación estructural de 64 compuestos orgánicos y farmacéuticos reales mediante espectros sintéticos de alta fidelidad, intercambio isotópico con D₂O, correlación bidimensional COSY/HSQC y representación vectorial SVG.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-        <button class="btn-primary" onclick="switchMainTab('entrenador')">Comenzar Entrenador (64 Compuestos) →</button>
-        <button class="btn-secondary" onclick="switchMainTab('teoria')">Consultar Tablas de Referencia</button>
+    <div class="card hero">
+      <h1>Plataforma Universitaria de Elucidación Estructural</h1>
+      <p style="color:var(--muted); margin:0.5rem 0 1rem;">Resuelve problemas de Química Orgánica combinando FT-IR (escala partida 4000–400 cm⁻¹), ¹H-RMN con intercambio D₂O, ¹³C-RMN, 2D HSQC y EM-EI sobre 64 compuestos con estructuras SVG.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <button class="btn-primary" onclick="switchMainTab('entrenador')">Comenzar Entrenador (64)</button>
+        <button class="btn-secondary" onclick="switchMainTab('simulador')">Simulador Ley de Hooke IR</button>
+        <button class="btn-secondary" onclick="switchMainTab('taller')">Calculadora IHD</button>
       </div>
     </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <span class="stat-pill pill-crimson">64 Estructuras Vectoriales SVG</span>
-        <h3>Banco Completo de Compuestos</h3>
-        <p style="color:var(--muted); font-size:0.92rem; margin-top:0.4rem;">Desde alcoholes, cetonas y ésteres alifáticos hasta derivados aromáticos disustituidos, heterociclos y fármacos como paracetamol, aspirina, ibuprofeno y benzocaína.</p>
-      </div>
-      <div class="card">
-        <span class="stat-pill pill-indigo">Espectroscopia Multitécnica</span>
-        <h3>FT-IR Escala Partida + RMN + EM</h3>
-        <p style="color:var(--muted); font-size:0.92rem; margin-top:0.4rem;">Visualiza el cambio de escala en 2000 cm⁻¹ del infrarrojo, activa el intercambio con D₂O en ¹H-RMN para identificar protones lábiles (-OH, -NH) y analiza fragmentos en EM-EI.</p>
-      </div>
-      <div class="card">
-        <span class="stat-pill pill-emerald">Correlación 2D & Simulación</span>
-        <h3>COSY, HSQC y Oscilador Armónico</h3>
-        <p style="color:var(--muted); font-size:0.92rem; margin-top:0.4rem;">Explora los mapas de acoplamiento homonuclear (¹H-¹H) y heteronuclear (¹H-¹³C) y experimenta con la constante de fuerza k y masa reducida μ en el simulador IR.</p>
-      </div>
-    </div>
-
     <div class="card">
-      <h3>Índice Rápido de Familias Químicas Incluidas (64 Moléculas)</h3>
-      <p style="color:var(--muted); font-size:0.9rem; margin:0.35rem 0 0.85rem;">Selecciona cualquier familia para saltar directamente al entrenador filtrado:</p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;" id="familyQuickLinks"></div>
+      <h3 style="margin-bottom:0.7rem;">Acceso directo por Familia Química</h3>
+      <div id="familyQuickLinks" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
     </div>
   </section>
 
-  <!-- ==================== TAB 2: ENTRENADOR (64 COMPUESTOS) ==================== -->
   <section id="tab-entrenador" class="tab-section">
-    <div class="trainer-toolbar">
-      <div class="control-group">
-        <label for="familyFilter" style="font-weight:700; font-size:0.88rem;">Familia:</label>
-        <select id="familyFilter" onchange="filterMolecules()">
-          <option value="ALL">Todas las familias (64)</option>
-        </select>
-
-        <label for="molSelect" style="font-weight:700; font-size:0.88rem; margin-left:0.4rem;">Problema #:</label>
-        <select id="molSelect" onchange="loadMoleculeByIndex(parseInt(this.value, 10))"></select>
-      </div>
-
-      <div class="control-group">
-        <button class="btn-secondary" onclick="prevMolecule()">← Anterior</button>
-        <button class="btn-secondary" onclick="randomMolecule()">Aleatorio 🎲</button>
-        <button class="btn-secondary" onclick="nextMolecule()">Siguiente →</button>
-        <button class="btn-primary" id="btnModeToggle" onclick="toggleExamMode()">Modo Examen: ACTIVADO</button>
-      </div>
-    </div>
-
-    <div class="grid-2" style="grid-template-columns: 1fr 2fr;">
-      <!-- Panel Izquierdo: Datos del Problema y Pistas -->
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="stat-pill pill-indigo" id="molBadge">Problema #1 / 64</span>
-          <span class="stat-pill pill-gold" id="molDifficulty">Nivel Básico</span>
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <select id="familyFilter" onchange="filterMolecules()"><option value="ALL">Todas las familias (64)</option></select>
+          <select id="molSelect" onchange="loadMoleculeByIndex(parseInt(this.value,10))"></select>
         </div>
-        <h2 id="molHeaderTitle" style="margin:0.35rem 0; font-size:1.25rem;">Compuesto Incógnita #1</h2>
-        <table class="data-table">
-          <tr><th>Fórmula Molecular</th><td id="molFormula" style="font-weight:700; font-size:1rem;">—</td></tr>
-          <tr><th>Índice Insaturación (IHD)</th><td id="molIHD">—</td></tr>
-          <tr><th>Masa Exacta / M<sup>+•</sup></th><td id="molMass">—</td></tr>
-          <tr><th>Familia Química</th><td id="molFamily">—</td></tr>
-        </table>
-
-        <div id="revealedStructureBox" style="display:none; margin-top:1rem; padding:0.85rem; background:var(--surface-alt); border-radius:8px; text-align:center;">
-          <div style="font-weight:700; color:var(--emerald); margin-bottom:0.3rem;" id="revealedName">—</div>
-          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.5rem;" id="revealedIUPAC">—</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <button class="btn-secondary" onclick="prevMolecule()">◀ Anterior</button>
+          <button class="btn-secondary" onclick="randomMolecule()">🎲 Aleatorio</button>
+          <button class="btn-secondary" onclick="nextMolecule()">Siguiente ▶</button>
+          <button id="btnModeToggle" class="btn-secondary" onclick="toggleExamMode()">Modo Examen: ACTIVADO</button>
+          <button class="btn-primary" onclick="revealSolution()">Ver Solución</button>
+        </div>
+      </div>
+      <span id="molBadge" class="badge badge-crimson">Problema #1 / 64</span>
+      <span id="molDifficulty" class="badge">Nivel Básico</span>
+      <h2 id="molHeaderTitle" style="margin-top:0.35rem;">Compuesto Incógnita #1</h2>
+      <div class="meta-strip">
+        <div class="meta-item"><span>Fórmula</span><strong id="molFormula">C2H6O</strong></div>
+        <div class="meta-item"><span>IHD</span><strong id="molIHD">0</strong></div>
+        <div class="meta-item"><span>Ion Molecular M⁺</span><strong id="molMass">m/z 46</strong></div>
+        <div class="meta-item"><span>Familia</span><strong id="molFamily">Alcoholes y Fenoles</strong></div>
+      </div>
+      <div id="revealedStructureBox" class="card" style="display:none; background:#FAF8F5; border:1px dashed var(--emerald);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+          <div>
+            <span class="badge" style="background:#ECFDF5; color:#065F46;">Estructura Resuelta</span>
+            <h3 id="revealedName" style="margin-top:0.3rem; color:var(--emerald);"></h3>
+            <p id="revealedIUPAC" style="color:var(--muted); font-size:0.88rem;"></p>
+          </div>
           <div id="revealedSVG"></div>
         </div>
+      </div>
+      <div class="spec-tabs">
+        <button class="spec-tab-btn active" data-spec="ir" onclick="switchSpectrum('ir')">FT-IR (4000–400 cm⁻¹)</button>
+        <button class="spec-tab-btn" data-spec="hnmr" onclick="switchSpectrum('hnmr')">¹H-RMN</button>
+        <button class="spec-tab-btn" data-spec="cnmr" onclick="switchSpectrum('cnmr')">¹³C-RMN / DEPT</button>
+        <button class="spec-tab-btn" data-spec="2d" onclick="switchSpectrum('2d')">2D HSQC</button>
+        <button class="spec-tab-btn" data-spec="ms" onclick="switchSpectrum('ms')">Masas (EM-EI)</button>
+      </div>
+      <div id="nmrControls" style="display:none; margin-bottom:0.7rem;">
+        <button id="btnD2O" class="btn-secondary" onclick="toggleD2O()">Añadir D₂O (Intercambio -OH / -NH): OFF</button>
+      </div>
+      <div id="spectrumCanvasContainer"></div>
+      <div id="spectrumTableContainer"></div>
+    </div>
+    <div class="card">
+      <h3>Selecciona la estructura correspondiente</h3>
+      <div id="quizOptions" class="options-grid"></div>
+      <div id="quizFeedback" class="feedback-banner"></div>
+    </div>
+  </section>
 
-        <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="btn-secondary" onclick="revealSolution()">Mostrar Solución y Estructura SVG</button>
+  <section id="tab-simulador" class="tab-section">
+    <div class="card">
+      <h2>Simulador Vibracional IR · Ley de Hooke</h2>
+      <div class="grid-2" style="margin-top:0.9rem;">
+        <div>
+          <label style="font-weight:700; display:block; margin-bottom:0.35rem;">Enlace predefinido:</label>
+          <select id="bondPreset" onchange="applyBondPreset()" style="width:100%; margin-bottom:0.9rem;">
+            <option value="12,1,500">C–H sp³ (k ≈ 500 N/m)</option>
+            <option value="12,2,500">C–D deuterado (k ≈ 500 N/m)</option>
+            <option value="16,1,700">O–H libre (k ≈ 700 N/m)</option>
+            <option value="12,16,1200">C=O carbonilo (k ≈ 1200 N/m)</option>
+            <option value="12,12,1600">C≡C alquino (k ≈ 1600 N/m)</option>
+            <option value="12,14,1800">C≡N nitrilo (k ≈ 1800 N/m)</option>
+            <option value="12,35,340">C–Cl halogenuro (k ≈ 340 N/m)</option>
+          </select>
+          <div style="margin-bottom:0.7rem;"><label>Masa m₁: <strong id="valM1">12.0</strong> uma</label><input type="range" id="simM1" min="1" max="80" value="12" oninput="updateSimulator()" style="width:100%;"></div>
+          <div style="margin-bottom:0.7rem;"><label>Masa m₂: <strong id="valM2">1.0</strong> uma</label><input type="range" id="simM2" min="1" max="80" value="1" oninput="updateSimulator()" style="width:100%;"></div>
+          <div><label>Constante k: <strong id="valK">500</strong> N/m</label><input type="range" id="simK" min="200" max="2000" step="20" value="500" oninput="updateSimulator()" style="width:100%;"></div>
+        </div>
+        <div class="card" style="background:var(--surface-alt); margin-bottom:0;">
+          <div id="simWavenumber" style="font-size:2rem; font-weight:800; color:var(--crimson);">3032 cm⁻¹</div>
+          <div id="simMu" style="font-weight:600; margin:0.3rem 0;">Masa reducida μ = 0.923 uma</div>
+          <div id="simRegion" class="badge" style="margin-bottom:0.8rem;">Región X–H</div>
+          <div id="simMiniSpectrum"></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Panel Derecho: Visor de Espectros -->
-      <div class="card">
-        <div class="spec-tabs" id="specTabs">
-          <button class="spec-tab-btn active" data-spec="ir" onclick="switchSpectrum('ir')">FT-IR (Escala Partida)</button>
-          <button class="spec-tab-btn" data-spec="hnmr" onclick="switchSpectrum('hnmr')">¹H-RMN (400 MHz)</button>
-          <button class="spec-tab-btn" data-spec="cnmr" onclick="switchSpectrum('cnmr')">¹³C-RMN / DEPT</button>
-          <button class="spec-tab-btn" data-spec="2d" onclick="switchSpectrum('2d')">2D COSY / HSQC</button>
-          <button class="spec-tab-btn" data-spec="ms" onclick="switchSpectrum('ms')">EM-EI (70 eV)</
+  <section id="tab-guia" class="tab-section">
+    <div class="card">
+      <h2>Protocolo de Elucidación Estructural</h2>
+      <table class="data-table">
+        <thead><tr><th>Paso</th><th>Técnica</th><th>Criterio Diagnóstico</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Fórmula e IHD</strong></td><td>EM</td><td><code>IHD = C + 1 - (H + X - N)/2</code>. Si IHD ≥ 4, anillo bencénico probable. M⁺ impar ↔ número impar de N.</td></tr>
+          <tr><td><strong>2. Grupos Funcionales</strong></td><td>FT-IR</td><td>3300 ancha (O–H), doblete 3400/3300 (NH₂), 2250–2210 (C≡N / C≡C), 1750–1650 (C=O).</td></tr>
+          <tr><td><strong>3. Entornos y Acoplamiento</strong></td><td>¹H-RMN + D₂O</td><td>δ (ppm), integración, multiplicidad (n+1) e intercambio isotópico con D₂O.</td></tr>
+          <tr><td><strong>4. Simetría</strong></td><td>¹³C-RMN / HSQC</td><td>Compara señales ¹³C con el nº de carbonos de la fórmula para detectar ejes/planos de simetría.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-taller" class="tab-section">
+    <div class="card">
+      <h2>Calculadora de IHD y Regla del Nitrógeno</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin:0.9rem 0;">
+        <label>C: <input type="number" id="calcC" value="8" min="0" oninput="calcIHD()" style="width:68px;"></label>
+        <label>H: <input type="number" id="calcH" value="8" min="0" oninput="calcIHD()" style="width:68px;"></label>
+        <label>N: <input type="number" id="calcN" value="0" min="0" oninput="calcIHD()" style="width:68px;"></label>
+        <label>O: <input type="number" id="calcO" value="2" min="0" oninput="calcIHD()" style="width:68px;"></label>
+        <label>X: <input type="number" id="calcX" value="0" min="0" oninput="calcIHD()" style="width:68px;"></label>
+      </div>
+      <div id="ihdResultBox" class="card" style="background:var(--surface-alt); margin-bottom:0;"></div>
+    </div>
+  </section>
+</main>
+<script>
+const MOLECULES = [
+  // 1-8: Alcoholes y Fenoles
+  { id: 1, name: "Etanol", iupac: "Etanol", formula: "C2H6O", mass: 46, ihd: 0, family: "Alcoholes y Fenoles", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "OH"],
+    ir: [[3350, "s, br", "ν(O-H) puente H"], [2974, "s", "ν(C-H) sp3"], [1050, "s", "ν(C-O) alcohol 1º"]],
+    hnmr: [{d: 3.72, int: 2, mult: "q (J=7.0 Hz)", lab: "-CH2-O-"}, {d: 2.60, int: 1, mult: "s ancho", lab: "-OH", exch: true}, {d: 1.24, int: 3, mult: "t (J=7.0 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 58.2, type: "CH2"}, {d: 18.4, type: "CH3"}],
+    ms: [[46, 38, "M+"], [45, 72, "[M-H]+"], [31, 100, "CH2=OH+ (ruptura α)"]] },
+
+  { id: 2, name: "2-Propanol (Isopropanol)", iupac: "Propan-2-ol", formula: "C3H8O", mass: 60, ihd: 0, family: "Alcoholes y Fenoles", diff: "Básico",
+    svgType: "branched", center: "CH(OH)", top: "CH3", left: "CH3", right: "H",
+    ir: [[3345, "s, br", "ν(O-H) asociado"], [2970, "s", "ν(C-H)"], [1380, "m", "doblete gem-dimetilo"], [1130, "s", "ν(C-O) alcohol 2º"]],
+    hnmr: [{d: 4.01, int: 1, mult: "sept (J=6.1 Hz)", lab: "-CH(OH)-"}, {d: 2.15, int: 1, mult: "s ancho", lab: "-OH", exch: true}, {d: 1.20, int: 6, mult: "d (J=6.1 Hz)", lab: "2 x -CH3"}],
+    cnmr: [{d: 64.5, type: "CH"}, {d: 25.1, type: "CH3"}],
+    ms: [[60, 4, "M+"], [45, 100, "[M-CH3]+ (CH3CH=OH+)"], [43, 25, "C3H7+"]] },
+
+  { id: 3, name: "1-Butanol", iupac: "Butan-1-ol", formula: "C4H10O", mass: 74, ihd: 0, family: "Alcoholes y Fenoles", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "CH2", "CH2", "OH"],
+    ir: [[3335, "s, br", "ν(O-H)"], [2960, "s", "ν(C-H)"], [1072, "s", "ν(C-O) alcohol 1º"]],
+    hnmr: [{d: 3.65, int: 2, mult: "t (J=6.5 Hz)", lab: "-CH2-OH"}, {d: 2.10, int: 1, mult: "s ancho", lab: "-OH", exch: true}, {d: 1.56, int: 2, mult: "quint", lab: "-CH2-"}, {d: 1.40, int: 2, mult: "sext", lab: "-CH2-"}, {d: 0.94, int: 3, mult: "t (J=7.3 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 62.7, type: "CH2"}, {d: 34.9, type: "CH2"}, {d: 19.0, type: "CH2"}, {d: 13.9, type: "CH3"}],
+    ms: [[74, 2, "M+"], [56, 88, "[M-H2O]+"], [41, 65, "C3H5+"], [31, 100, "CH2=OH+"]] },
+
+  { id: 4, name: "terc-Butanol", iupac: "2-Metilpropan-2-ol", formula: "C4H10O", mass: 74, ihd: 0, family: "Alcoholes y Fenoles", diff: "Básico",
+    svgType: "branched", center: "C(OH)", top: "CH3", left: "CH3", right: "CH3",
+    ir: [[3360, "s, br", "ν(O-H)"], [2975, "s", "ν(C-H)"], [1365, "s", "δ_s(C(CH3)3)"], [1195, "s", "ν(C-O) alcohol 3º"]],
+    hnmr: [{d: 1.85, int: 1, mult: "s ancho", lab: "-OH", exch: true}, {d: 1.26, int: 9, mult: "s", lab: "-C(CH3)3"}],
+    cnmr: [{d: 69.1, type: "C"}, {d: 31.3, type: "CH3"}],
+    ms: [[59, 100, "[M-CH3]+ ((CH3)2C=OH+)"], [41, 22, "C3H5+"]] },
+
+  { id: 5, name: "Fenol", iupac: "Hidroxibenceno", formula: "C6H6O", mass: 94, ihd: 4, family: "Alcoholes y Fenoles", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "OH",
+    ir: [[3330, "s, br", "ν(O-H) fenólico"], [3045, "w", "ν(C-H) Ar"], [1595, "s", "ν(C=C) Ar"], [1225, "s", "ν(C-O) fenol"], [752, "s", "Ar monosust."], [690, "s", "Ar monosust."]],
+    hnmr: [{d: 7.24, int: 2, mult: "t", lab: "H-meta"}, {d: 6.93, int: 1, mult: "t", lab: "H-para"}, {d: 6.84, int: 2, mult: "d", lab: "H-orto"}, {d: 5.35, int: 1, mult: "s ancho", lab: "Ar-OH", exch: true}],
+    cnmr: [{d: 155.4, type: "C"}, {d: 129.7, type: "CH"}, {d: 120.9, type: "CH"}, {d: 115.4, type: "CH"}],
+    ms: [[94, 100, "M+ (pico base)"], [66, 42, "[M-CO]+ (C5H6+)"], [65, 30, "C5H5+"]] },
+
+  { id: 6, name: "Alcohol Bencílico", iupac: "Fenilmetanol", formula: "C7H8O", mass: 108, ihd: 4, family: "Alcoholes y Fenoles", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CH2OH",
+    ir: [[3320, "s, br", "ν(O-H)"], [3030, "w", "ν(C-H) Ar"], [1018, "s", "ν(C-O) bencílico"], [736, "s", "Ar monosust."], [698, "s", "Ar monosust."]],
+    hnmr: [{d: 7.35, int: 5, mult: "m", lab: "Ar-H (5H)"}, {d: 4.68, int: 2, mult: "s", lab: "Ar-CH2-O"}, {d: 2.15, int: 1, mult: "s ancho", lab: "-OH", exch: true}],
+    cnmr: [{d: 140.9, type: "C"}, {d: 128.6, type: "CH"}, {d: 127.7, type: "CH"}, {d: 127.0, type: "CH"}, {d: 65.3, type: "CH2"}],
+    ms: [[108, 92, "M+"], [107, 74, "[M-H]+"], [79, 100, "[M-CHO]+ (C6H7+)"], [77, 65, "C6H5+"]] },
+
+  { id: 7, name: "p-Cresol", iupac: "4-Metilfenol", formula: "C7H8O", mass: 108, ihd: 4, family: "Alcoholes y Fenoles", diff: "Intermedio",
+    svgType: "benzene_para", sub1: "OH", sub4: "CH3",
+    ir: [[3330, "s, br", "ν(O-H) fenol"], [1515, "s", "ν(C=C) Ar"], [1230, "s", "ν(C-O)"], [815, "s", "para-disust. (1 banda)"]],
+    hnmr: [{d: 7.03, int: 2, mult: "d (J=8.3 Hz)", lab: "Ar-H (orto a CH3)"}, {d: 6.73, int: 2, mult: "d (J=8.3 Hz)", lab: "Ar-H (orto a OH)"}, {d: 4.95, int: 1, mult: "s ancho", lab: "Ar-OH", exch: true}, {d: 2.27, int: 3, mult: "s", lab: "Ar-CH3"}],
+    cnmr: [{d: 153.2, type: "C"}, {d: 130.1, type: "CH"}, {d: 129.9, type: "C"}, {d: 115.2, type: "CH"}, {d: 20.5, type: "CH3"}],
+    ms: [[108, 95, "M+"], [107, 100, "[M-H]+ (hidroxitropilio)"], [77, 32, "C6H5+"]] },
+
+  { id: 8, name: "Ciclohexanol", iupac: "Ciclohexanol", formula: "C6H12O", mass: 100, ihd: 1, family: "Alcoholes y Fenoles", diff: "Intermedio",
+    svgType: "cyclohexane", sub1: "OH",
+    ir: [[3340, "s, br", "ν(O-H)"], [2930, "s", "ν(C-H) CH2"], [2855, "s", "ν(C-H) CH2"], [1068, "s", "ν(C-O)"]],
+    hnmr: [{d: 3.60, int: 1, mult: "m", lab: "-CH(OH)-"}, {d: 2.05, int: 1, mult: "s ancho", lab: "-OH", exch: true}, {d: 1.88, int: 2, mult: "m", lab: "CH2 eq"}, {d: 1.72, int: 2, mult: "m", lab: "CH2"}, {d: 1.25, int: 6, mult: "m", lab: "CH2 anillo"}],
+    cnmr: [{d: 70.3, type: "CH"}, {d: 35.5, type: "CH2"}, {d: 25.5, type: "CH2"}, {d: 24.2, type: "CH2"}],
+    ms: [[100, 4, "M+"], [82, 75, "[M-H2O]+"], [67, 52, "C5H7+"], [57, 100, "C3H5O+"]] },
+
+  // 9-16: Aldehídos y Cetonas
+  { id: 9, name: "Acetona", iupac: "Propanona", formula: "C3H6O", mass: 58, ihd: 1, family: "Aldehídos y Cetonas", diff: "Básico",
+    svgType: "branched", center: "C=O", top: "O", left: "CH3", right: "CH3",
+    ir: [[3005, "w", "ν(C-H)"], [1715, "s", "ν(C=O) cetona"], [1362, "s", "δ_s(CH3-C=O)"]],
+    hnmr: [{d: 2.17, int: 6, mult: "s", lab: "2 x -CH3 (simétricos)"}],
+    cnmr: [{d: 206.7, type: "C"}, {d: 30.9, type: "CH3"}],
+    ms: [[58, 35, "M+"], [43, 100, "[M-CH3]+ (CH3C≡O+ acilio)"]] },
+
+  { id: 10, name: "2-Butanona (MEK)", iupac: "Butan-2-ona", formula: "C4H8O", mass: 72, ihd: 1, family: "Aldehídos y Cetonas", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "C=O", "CH2", "CH3"],
+    ir: [[2978, "m", "ν(C-H)"], [1718, "s", "ν(C=O) cetona alif."], [1172, "m", "ν(C-C=O)"]],
+    hnmr: [{d: 2.45, int: 2, mult: "q (J=7.3 Hz)", lab: "-CH2-C=O"}, {d: 2.14, int: 3, mult: "s", lab: "CH3-C=O"}, {d: 1.06, int: 3, mult: "t (J=7.3 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 209.3, type: "C"}, {d: 36.9, type: "CH2"}, {d: 29.5, type: "CH3"}, {d: 7.9, type: "CH3"}],
+    ms: [[72, 24, "M+"], [57, 12, "[M-CH3]+"], [43, 100, "[M-C2H5]+ (CH3C≡O+)"], [29, 28, "C2H5+"]] },
+
+  { id: 11, name: "Benzaldehído", iupac: "Bencenocarbaldehído", formula: "C7H6O", mass: 106, ihd: 5, family: "Aldehídos y Cetonas", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CHO",
+    ir: [[3065, "w", "ν(C-H) Ar"], [2820, "m", "ν(C-H) aldehído (Fermi)"], [2735, "m", "ν(C-H) aldehído (Fermi)"], [1702, "s", "ν(C=O) conjugado"], [745, "s", "Ar monosust."]],
+    hnmr: [{d: 10.02, int: 1, mult: "s", lab: "-CHO"}, {d: 7.88, int: 2, mult: "d", lab: "H-orto"}, {d: 7.63, int: 1, mult: "t", lab: "H-para"}, {d: 7.53, int: 2, mult: "t", lab: "H-meta"}],
+    cnmr: [{d: 192.4, type: "CH"}, {d: 136.4, type: "C"}, {d: 134.5, type: "CH"}, {d: 129.7, type: "CH"}, {d: 129.0, type: "CH"}],
+    ms: [[106, 98, "M+"], [105, 100, "[M-H]+ (Ph-C≡O+)"], [77, 90, "C6H5+"], [51, 35, "C4H3+"]] },
+
+  { id: 12, name: "Acetofenona", iupac: "1-Feniletanona", formula: "C8H8O", mass: 120, ihd: 5, family: "Aldehídos y Cetonas", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "COCH3",
+    ir: [[3060, "w", "ν(C-H) Ar"], [1685, "s", "ν(C=O) aril cetona"], [1598, "m", "ν(C=C) Ar"], [1265, "s", "ν(Ar-C=O)"], [760, "s", "Ar monosust."]],
+    hnmr: [{d: 7.96, int: 2, mult: "d", lab: "H-orto"}, {d: 7.56, int: 1, mult: "t", lab: "H-para"}, {d: 7.46, int: 2, mult: "t", lab: "H-meta"}, {d: 2.61, int: 3, mult: "s", lab: "-COCH3"}],
+    cnmr: [{d: 198.1, type: "C"}, {d: 137.1, type: "C"}, {d: 133.1, type: "CH"}, {d: 128.6, type: "CH"}, {d: 128.3, type: "CH"}, {d: 26.6, type: "CH3"}],
+    ms: [[120, 32, "M+"], [105, 100, "[M-CH3]+ (Ph-C≡O+)"], [77, 78, "C6H5+"], [43, 22, "CH3CO+"]] },
+
+  { id: 13, name: "Ciclohexanona", iupac: "Ciclohexanona", formula: "C6H10O", mass: 98, ihd: 2, family: "Aldehídos y Cetonas", diff: "Intermedio",
+    svgType: "cyclohexane", sub1: "=O",
+    ir: [[2935, "s", "ν(C-H)"], [2860, "m", "ν(C-H)"], [1715, "s", "ν(C=O) anillo 6"]],
+    hnmr: [{d: 2.34, int: 4, mult: "t (J=6.6 Hz)", lab: "2 x -CH2-C=O"}, {d: 1.87, int: 4, mult: "quint", lab: "C3/C5 -CH2-"}, {d: 1.72, int: 2, mult: "m", lab: "C4 -CH2-"}],
+    cnmr: [{d: 212.1, type: "C"}, {d: 42.0, type: "CH2"}, {d: 27.0, type: "CH2"}, {d: 25.0, type: "CH2"}],
+    ms: [[98, 45, "M+"], [83, 18, "[M-CH3]+"], [69, 35, "[M-CHO]+"], [55, 100, "C3H3O+"]] },
+
+  { id: 14, name: "Ciclopentanona", iupac: "Ciclopentanona", formula: "C5H8O", mass: 84, ihd: 2, family: "Aldehídos y Cetonas", diff: "Avanzado",
+    svgType: "cyclopentane", sub1: "=O",
+    ir: [[2965, "m", "ν(C-H)"], [1745, "s", "ν(C=O) anillo tenso de 5"]],
+    hnmr: [{d: 2.15, int: 4, mult: "t", lab: "2 x -CH2-C=O"}, {d: 1.96, int: 4, mult: "m", lab: "2 x -CH2-"}],
+    cnmr: [{d: 220.6, type: "C"}, {d: 38.3, type: "CH2"}, {d: 23.2, type: "CH2"}],
+    ms: [[84, 48, "M+"], [55, 100, "[M-C2H5]+ (C3H3O+)"]] },
+
+  { id: 15, name: "p-Metoxibenzaldehído (Anisaldehído)", iupac: "4-Metoxibenzaldehído", formula: "C8H8O2", mass: 136, ihd: 5, family: "Aldehídos y Cetonas", diff: "Avanzado",
+    svgType: "benzene_para", sub1: "CHO", sub4: "OCH3",
+    ir: [[2840, "m", "ν(C-H) CHO/OCH3"], [2740, "w", "doblete Fermi CHO"], [1685, "s", "ν(C=O) conjugado"], [1260, "s", "ν(Ar-O-C)"], [832, "s", "para-disust."]],
+    hnmr: [{d: 9.88, int: 1, mult: "s", lab: "-CHO"}, {d: 7.84, int: 2, mult: "d (J=8.8 Hz)", lab: "Ar-H (orto a CHO)"}, {d: 7.01, int: 2, mult: "d (J=8.8 Hz)", lab: "Ar-H (orto a OCH3)"}, {d: 3.89, int: 3, mult: "s", lab: "-OCH3"}],
+    cnmr: [{d: 190.8, type: "CH"}, {d: 164.6, type: "C"}, {d: 132.0, type: "CH"}, {d: 130.0, type: "C"}, {d: 114.3, type: "CH"}, {d: 55.6, type: "CH3"}],
+    ms: [[136, 85, "M+"], [135, 100, "[M-H]+"], [107, 25, "[M-CHO]+"], [77, 30, "C6H5+"]] },
+
+  { id: 16, name: "Propanal", iupac: "Propanal", formula: "C3H6O", mass: 58, ihd: 1, family: "Aldehídos y Cetonas", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "CHO"],
+    ir: [[2980, "m", "ν(C-H)"], [2820, "m", "ν(C-H) CHO"], [2725, "m", "ν(C-H) CHO"], [1730, "s", "ν(C=O) aldehído alif."]],
+    hnmr: [{d: 9.79, int: 1, mult: "t (J=1.4 Hz)", lab: "-CHO"}, {d: 2.47, int: 2, mult: "qd", lab: "-CH2-CHO"}, {d: 1.11, int: 3, mult: "t (J=7.3 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 202.7, type: "CH"}, {d: 36.8, type: "CH2"}, {d: 5.3, type: "CH3"}],
+    ms: [[58, 70, "M+"], [57, 32, "[M-H]+"], [29, 100, "CHO+ / C2H5+"]] },
+
+  // 17-24: Ácidos Carboxílicos y Ésteres
+  { id: 17, name: "Ácido Acético", iupac: "Ácido etanoico", formula: "C2H4O2", mass: 60, ihd: 1, family: "Ácidos Carboxílicos y Ésteres", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "COOH"],
+    ir: [[3050, "s, vbr", "ν(O-H) ácido carboxílico (3300-2500)"], [1712, "s", "ν(C=O) dímero"], [1290, "s", "ν(C-O)"]],
+    hnmr: [{d: 11.42, int: 1, mult: "s ancho", lab: "-COOH", exch: true}, {d: 2.10, int: 3, mult: "s", lab: "-CH3"}],
+    cnmr: [{d: 178.1, type: "C"}, {d: 20.8, type: "CH3"}],
+    ms: [[60, 62, "M+"], [45, 90, "COOH+"], [43, 100, "CH3C≡O+"]] },
+
+  { id: 18, name: "Acetato de Etilo", iupac: "Etanoato de etilo", formula: "C4H8O2", mass: 88, ihd: 1, family: "Ácidos Carboxílicos y Ésteres", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "C=O", "O", "CH2", "CH3"],
+    ir: [[2985, "m", "ν(C-H)"], [1742, "s", "ν(C=O) éster"], [1240, "s", "ν(C-O-C) acetato"]],
+    hnmr: [{d: 4.12, int: 2, mult: "q (J=7.1 Hz)", lab: "-O-CH2-CH3"}, {d: 2.04, int: 3, mult: "s", lab: "CH3-C=O"}, {d: 1.26, int: 3, mult: "t (J=7.1 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 171.3, type: "C"}, {d: 60.4, type: "CH2"}, {d: 21.0, type: "CH3"}, {d: 14.2, type: "CH3"}],
+    ms: [[88, 8, "M+"], [73, 5, "[M-CH3]+"], [61, 15, "[M-C2H3]+"], [43, 100, "CH3C≡O+"]] },
+
+  { id: 19, name: "Propanoato de Metilo", iupac: "Propanoato de metilo", formula: "C4H8O2", mass: 88, ihd: 1, family: "Ácidos Carboxílicos y Ésteres", diff: "Intermedio",
+    svgType: "chain", nodes: ["CH3", "CH2", "C=O", "OCH3"],
+    ir: [[2980, "m", "ν(C-H)"], [1740, "s", "ν(C=O) éster"], [1195, "s", "ν(C-O) éster metílico"]],
+    hnmr: [{d: 3.68, int: 3, mult: "s", lab: "-OCH3"}, {d: 2.34, int: 2, mult: "q (J=7.5 Hz)", lab: "-CH2-C=O"}, {d: 1.15, int: 3, mult: "t (J=7.5 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 174.9, type: "C"}, {d: 51.5, type: "CH3"}, {d: 27.4, type: "CH2"}, {d: 9.1, type: "CH3"}],
+    ms: [[88, 22, "M+"], [59, 28, "CH3OC≡O+"], [57, 100, "CH3CH2C≡O+"], [29, 65, "C2H5+"]] },
+
+  { id: 20, name: "Ácido Benzoico", iupac: "Ácido bencenocarboxílico", formula: "C7H6O2", mass: 122, ihd: 5, family: "Ácidos Carboxílicos y Ésteres", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "COOH",
+    ir: [[3000, "s, vbr", "ν(O-H) ácido (3200-2500)"], [1688, "s", "ν(C=O) ácido conjugado"], [1292, "s", "ν(C-O)"], [708, "s", "Ar monosust."]],
+    hnmr: [{d: 12.10, int: 1, mult: "s ancho", lab: "-COOH", exch: true}, {d: 8.13, int: 2, mult: "d", lab: "H-orto"}, {d: 7.62, int: 1, mult: "t", lab: "H-para"}, {d: 7.48, int: 2, mult: "t", lab: "H-meta"}],
+    cnmr: [{d: 172.6, type: "C"}, {d: 133.8, type: "CH"}, {d: 130.2, type: "CH"}, {d: 129.3, type: "C"}, {d: 128.5, type: "CH"}],
+    ms: [[122, 82, "M+"], [105, 100, "[M-OH]+ (Ph-C≡O+)"], [77, 75, "C6H5+"]] },
+
+  { id: 21, name: "Benzoato de Metilo", iupac: "Benzoato de metilo", formula: "C8H8O2", mass: 136, ihd: 5, family: "Ácidos Carboxílicos y Ésteres", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "COOCH3",
+    ir: [[3065, "w", "ν(C-H) Ar"], [2952, "w", "ν(C-H) OCH3"], [1724, "s", "ν(C=O) éster aromático"], [1278, "s", "ν(C-O)"], [710, "s", "Ar monosust."]],
+    hnmr: [{d: 8.04, int: 2, mult: "d", lab: "H-orto"}, {d: 7.55, int: 1, mult: "t", lab: "H-para"}, {d: 7.44, int: 2, mult: "t", lab: "H-meta"}, {d: 3.92, int: 3, mult: "s", lab: "-COOCH3"}],
+    cnmr: [{d: 167.1, type: "C"}, {d: 132.9, type: "CH"}, {d: 130.2, type: "C"}, {d: 129.6, type: "CH"}, {d: 128.3, type: "CH"}, {d: 52.1, type: "CH3"}],
+    ms: [[136, 36, "M+"], [105, 100, "[M-OCH3]+ (Ph-C≡O+)"], [77, 68, "C6H5+"]] },
+
+  { id: 22, name: "Acetato de Bencilo", iupac: "Etanoato de bencilo", formula: "C9H10O2", mass: 150, ihd: 5, family: "Ácidos Carboxílicos y Ésteres", diff: "Avanzado",
+    svgType: "benzene_mono", sub1: "CH2OCOCH3",
+    ir: [[3035, "w", "ν(C-H) Ar"], [1740, "s", "ν(C=O) éster"], [1228, "s", "ν(C-O) acetato"], [748, "s", "Ar monosust."], [698, "s", "Ar"]],
+    hnmr: [{d: 7.36, int: 5, mult: "m", lab: "Ar-H"}, {d: 5.11, int: 2, mult: "s", lab: "Ar-CH2-O-"}, {d: 2.09, int: 3, mult: "s", lab: "-OCOCH3"}],
+    cnmr: [{d: 170.9, type: "C"}, {d: 136.0, type: "C"}, {d: 128.6, type: "CH"}, {d: 128.3, type: "CH"}, {d: 66.3, type: "CH2"}, {d: 21.0, type: "CH3"}],
+    ms: [[150, 22, "M+"], [108, 100, "[M-CH2=C=O]+ (transposición)"], [91, 65, "C7H7+ (tropilio)"], [43, 45, "CH3CO+"]] },
+
+  { id: 23, name: "Salicilato de Metilo", iupac: "2-Hidroxibenzoato de metilo", formula: "C8H8O3", mass: 152, ihd: 5, family: "Ácidos Carboxílicos y Ésteres", diff: "Avanzado",
+    svgType: "benzene_ortho", sub1: "COOCH3", sub2: "OH",
+    ir: [[3190, "m, br", "ν(O-H) quelato intramolecular"], [1680, "s", "ν(C=O) puente H intramol."], [1305, "s", "ν(C-O)"], [758, "s", "orto-disust."]],
+    hnmr: [{d: 10.76, int: 1, mult: "s", lab: "Ar-OH (quelado)", exch: true}, {d: 7.83, int: 1, mult: "dd", lab: "H-6"}, {d: 7.45, int: 1, mult: "td", lab: "H-4"}, {d: 6.97, int: 1, mult: "d", lab: "H-3"}, {d: 6.87, int: 1, mult: "t", lab: "H-5"}, {d: 3.94, int: 3, mult: "s", lab: "-COOCH3"}],
+    cnmr: [{d: 170.6, type: "C"}, {d: 161.6, type: "C"}, {d: 135.7, type: "CH"}, {d: 129.9, type: "CH"}, {d: 119.1, type: "CH"}, {d: 117.6, type: "CH"}, {d: 112.4, type: "C"}, {d: 52.3, type: "CH3"}],
+    ms: [[152, 46, "M+"], [120, 100, "[M-CH3OH]+ (efecto orto)"], [92, 62, "[120-CO]+"]] },
+
+  { id: 24, name: "Ácido Propanoico", iupac: "Ácido propanoico", formula: "C3H6O2", mass: 74, ihd: 1, family: "Ácidos Carboxílicos y Ésteres", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "COOH"],
+    ir: [[3020, "s, vbr", "ν(O-H) ácido"], [1715, "s", "ν(C=O) ácido"], [1240, "s", "ν(C-O)"]],
+    hnmr: [{d: 11.65, int: 1, mult: "s ancho", lab: "-COOH", exch: true}, {d: 2.38, int: 2, mult: "q (J=7.5 Hz)", lab: "-CH2-COOH"}, {d: 1.15, int: 3, mult: "t (J=7.5 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 180.8, type: "C"}, {d: 27.5, type: "CH2"}, {d: 8.9, type: "CH3"}],
+    ms: [[74, 78, "M+"], [73, 45, "[M-H]+"], [57, 30, "[M-OH]+"], [45, 55, "COOH+"], [29, 100, "C2H5+"]] },
+
+  // 25-32: Aminas, Amidas y Nitrilos
+  { id: 25, name: "Anilina", iupac: "Fenilamina", formula: "C6H7N", mass: 93, ihd: 4, family: "Aminas, Amidas y Nitrilos", diff: "Básico",
+    svgType: "benzene_mono", sub1: "NH2",
+    ir: [[3435, "m", "ν_as(N-H) amina 1ª"], [3355, "m", "ν_s(N-H) amina 1ª"], [1620, "s", "δ(N-H)"], [1278, "s", "ν(C-N) Ar"], [752, "s", "Ar monosust."]],
+    hnmr: [{d: 7.15, int: 2, mult: "t", lab: "H-meta"}, {d: 6.76, int: 1, mult: "t", lab: "H-para"}, {d: 6.68, int: 2, mult: "d", lab: "H-orto"}, {d: 3.62, int: 2, mult: "s ancho", lab: "-NH2", exch: true}],
+    cnmr: [{d: 146.5, type: "C"}, {d: 129.3, type: "CH"}, {d: 118.5, type: "CH"}, {d: 115.1, type: "CH"}],
+    ms: [[93, 100, "M+ (impar por 1 N)"], [66, 38, "[M-HCN]+ (C5H6+)"]] },
+
+  { id: 26, name: "Trietilamina", iupac: "N,N-Dietiletanamina", formula: "C6H15N", mass: 101, ihd: 0, family: "Aminas, Amidas y Nitrilos", diff: "Básico",
+    svgType: "branched", center: "N", top: "CH2CH3", left: "CH2CH3", right: "CH2CH3",
+    ir: [[2970, "s", "ν(C-H)"], [2795, "m", "bandas Bohlmann (N-CH2)"], [1205, "m", "ν(C-N) amina 3ª"]],
+    hnmr: [{d: 2.52, int: 6, mult: "q (J=7.2 Hz)", lab: "3 x N-CH2-"}, {d: 1.02, int: 9, mult: "t (J=7.2 Hz)", lab: "3 x -CH3"}],
+    cnmr: [{d: 46.5, type: "CH2"}, {d: 11.8, type: "CH3"}],
+    ms: [[101, 18, "M+ (impar por 1 N)"], [86, 100, "[M-CH3]+ (ruptura α a N)"], [58, 25, "C3H8N+"]] },
+
+  { id: 27, name: "Acetanilida", iupac: "N-Feniletanamida", formula: "C8H9NO", mass: 135, ihd: 5, family: "Aminas, Amidas y Nitrilos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "NHCOCH3",
+    ir: [[3295, "m", "ν(N-H) amida 2ª"], [1664, "s", "ν(C=O) Amida I"], [1555, "s", "δ(N-H) Amida II"], [755, "s", "Ar monosust."]],
+    hnmr: [{d: 7.75, int: 1, mult: "s ancho", lab: "-NH-CO-", exch: true}, {d: 7.50, int: 2, mult: "d", lab: "H-orto"}, {d: 7.30, int: 2, mult: "t", lab: "H-meta"}, {d: 7.10, int: 1, mult: "t", lab: "H-para"}, {d: 2.16, int: 3, mult: "s", lab: "-COCH3"}],
+    cnmr: [{d: 168.5, type: "C"}, {d: 138.0, type: "C"}, {d: 129.0, type: "CH"}, {d: 124.3, type: "CH"}, {d: 120.0, type: "CH"}, {d: 24.6, type: "CH3"}],
+    ms: [[135, 34, "M+ (impar por 1 N)"], [93, 100, "[M-CH2=C=O]+ (anilina)"], [43, 25, "CH3CO+"]] },
+
+  { id: 28, name: "Benzonitrilo", iupac: "Bencenocarbonitrilo", formula: "C7H5N", mass: 103, ihd: 6, family: "Aminas, Amidas y Nitrilos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CN",
+    ir: [[3068, "w", "ν(C-H) Ar"], [2230, "s", "ν(C≡N) nitrilo conjugado"], [758, "s", "Ar monosust."], [688, "s", "Ar"]],
+    hnmr: [{d: 7.66, int: 2, mult: "d", lab: "H-orto"}, {d: 7.61, int: 1, mult: "t", lab: "H-para"}, {d: 7.48, int: 2, mult: "t", lab: "H-meta"}],
+    cnmr: [{d: 132.8, type: "CH"}, {d: 132.1, type: "CH"}, {d: 129.1, type: "CH"}, {d: 118.8, type: "C (C≡N)"}, {d: 112.4, type: "C (ipso)"}],
+    ms: [[103, 100, "M+ (impar, pico base)"], [76, 36, "[M-HCN]+ (C6H4+)"]] },
+
+  { id: 29, name: "Acetonitrilo", iupac: "Etanonitrilo", formula: "C2H3N", mass: 41, ihd: 2, family: "Aminas, Amidas y Nitrilos", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "C≡N"],
+    ir: [[2945, "w", "ν(C-H)"], [2254, "s", "ν(C≡N) nitrilo alifático"], [1375, "m", "δ(CH3)"]],
+    hnmr: [{d: 2.00, int: 3, mult: "s", lab: "CH3-C≡N"}],
+    cnmr: [{d: 116.5, type: "C (C≡N)"}, {d: 1.8, type: "CH3"}],
+    ms: [[41, 100, "M+ (impar)"], [40, 52, "[M-H]+"], [39, 20, "[M-2H]+"]] },
+
+  { id: 30, name: "N,N-Dimetilformamida (DMF)", iupac: "N,N-Dimetilmetanamida", formula: "C3H7NO", mass: 73, ihd: 1, family: "Aminas, Amidas y Nitrilos", diff: "Avanzado",
+    svgType: "branched", center: "N", top: "CHO", left: "CH3", right: "CH3",
+    ir: [[2930, "w", "ν(C-H)"], [1675, "s", "ν(C=O) amida 3ª"], [1388, "s", "ν(C-N)"]],
+    hnmr: [{d: 8.02, int: 1, mult: "s", lab: "H-C=O"}, {d: 2.97, int: 3, mult: "s", lab: "N-CH3 (trans a O)"}, {d: 2.88, int: 3, mult: "s", lab: "N-CH3 (cis a O, rotación restringida)"}],
+    cnmr: [{d: 162.6, type: "CH"}, {d: 36.5, type: "CH3"}, {d: 31.4, type: "CH3"}],
+    ms: [[73, 100, "M+ (impar)"], [44, 65, "(CH3)2N+"], [42, 35, "C2H4N+"]] },
+
+  { id: 31, name: "Bencilamina", iupac: "Fenilmetanamina", formula: "C7H9N", mass: 107, ihd: 4, family: "Aminas, Amidas y Nitrilos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CH2NH2",
+    ir: [[3370, "m", "ν_as(N-H)"], [3290, "m", "ν_s(N-H)"], [1605, "m", "δ(N-H)"], [738, "s", "Ar monosust."]],
+    hnmr: [{d: 7.31, int: 5, mult: "m", lab: "Ar-H"}, {d: 3.86, int: 2, mult: "s", lab: "Ar-CH2-N"}, {d: 1.52, int: 2, mult: "s ancho", lab: "-NH2", exch: true}],
+    cnmr: [{d: 143.4, type: "C"}, {d: 128.5, type: "CH"}, {d: 127.1, type: "CH"}, {d: 126.8, type: "CH"}, {d: 46.5, type: "CH2"}],
+    ms: [[107, 65, "M+ (impar)"], [106, 100, "[M-H]+ (Ph-CH=NH2+)"], [91, 30, "C7H7+"], [79, 32, "C6H7+"]] },
+
+  { id: 32, name: "Benzamida", iupac: "Bencenocarboxamida", formula: "C7H7NO", mass: 121, ihd: 5, family: "Aminas, Amidas y Nitrilos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CONH2",
+    ir: [[3368, "s", "ν_as(N-H) amida 1ª"], [3170, "s", "ν_s(N-H) amida 1ª"], [1658, "s", "ν(C=O) Amida I"], [1622, "s", "Amida II"]],
+    hnmr: [{d: 7.82, int: 2, mult: "d", lab: "H-orto"}, {d: 7.51, int: 1, mult: "t", lab: "H-para"}, {d: 7.43, int: 2, mult: "t", lab: "H-meta"}, {d: 6.25, int: 2, mult: "s ancho", lab: "-CONH2", exch: true}],
+    cnmr: [{d: 169.6, type: "C"}, {d: 133.4, type: "C"}, {d: 132.0, type: "CH"}, {d: 128.6, type: "CH"}, {d: 127.4, type: "CH"}],
+    ms: [[121, 70, "M+ (impar)"], [105, 100, "[M-NH2]+ (Ph-C≡O+)"], [77, 82, "C6H5+"]] },
+  // 33-40: Aromáticos Sustituidos y Nitrocompuestos
+  { id: 33, name: "Tolueno", iupac: "Metilbenceno", formula: "C7H8", mass: 92, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Básico",
+    svgType: "benzene_mono", sub1: "CH3",
+    ir: [[3030, "m", "ν(C-H) Ar"], [2922, "m", "ν(C-H) CH3"], [1496, "s", "ν(C=C) Ar"], [728, "s", "Ar monosust."], [694, "s", "Ar"]],
+    hnmr: [{d: 7.25, int: 2, mult: "t", lab: "H-meta"}, {d: 7.16, int: 3, mult: "m", lab: "H-orto/para"}, {d: 2.35, int: 3, mult: "s", lab: "Ar-CH3"}],
+    cnmr: [{d: 137.8, type: "C"}, {d: 129.1, type: "CH"}, {d: 128.3, type: "CH"}, {d: 125.4, type: "CH"}, {d: 21.4, type: "CH3"}],
+    ms: [[92, 78, "M+"], [91, 100, "C7H7+ (catión tropilio)"]] },
+
+  { id: 34, name: "p-Xileno", iupac: "1,4-Dimetilbenceno", formula: "C8H10", mass: 106, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Básico",
+    svgType: "benzene_para", sub1: "CH3", sub4: "CH3",
+    ir: [[3020, "m", "ν(C-H) Ar"], [2920, "m", "ν(C-H) CH3"], [1516, "s", "ν(C=C) Ar"], [795, "s", "para-disust. (1 banda intensa)"]],
+    hnmr: [{d: 7.06, int: 4, mult: "s", lab: "4 x Ar-H (simetría D2h)"}, {d: 2.31, int: 6, mult: "s", lab: "2 x Ar-CH3"}],
+    cnmr: [{d: 134.7, type: "C"}, {d: 129.0, type: "CH"}, {d: 21.0, type: "CH3"}],
+    ms: [[106, 62, "M+"], [91, 100, "[M-CH3]+ (tropilio)"]] },
+
+  { id: 35, name: "Anisol", iupac: "Metoxibenceno", formula: "C7H8O", mass: 108, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Básico",
+    svgType: "benzene_mono", sub1: "OCH3",
+    ir: [[3005, "w", "ν(C-H) Ar"], [2836, "m", "ν(C-H) OCH3"], [1600, "s", "ν(C=C) Ar"], [1246, "s", "ν_as(Ar-O-C)"], [1040, "s", "ν_s(Ar-O-C)"]],
+    hnmr: [{d: 7.29, int: 2, mult: "t", lab: "H-meta"}, {d: 6.94, int: 1, mult: "t", lab: "H-para"}, {d: 6.90, int: 2, mult: "d", lab: "H-orto"}, {d: 3.80, int: 3, mult: "s", lab: "-OCH3"}],
+    cnmr: [{d: 159.7, type: "C"}, {d: 129.5, type: "CH"}, {d: 120.7, type: "CH"}, {d: 114.0, type: "CH"}, {d: 55.2, type: "CH3"}],
+    ms: [[108, 100, "M+"], [93, 18, "[M-CH3]+"], [78, 52, "[M-CH2O]+"], [65, 48, "C5H5+"]] },
+
+  { id: 36, name: "Nitrobenceno", iupac: "Nitrobenceno", formula: "C6H5NO2", mass: 123, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "NO2",
+    ir: [[3080, "w", "ν(C-H) Ar"], [1525, "s", "ν_as(NO2)"], [1348, "s", "ν_s(NO2)"], [702, "s", "Ar monosust."]],
+    hnmr: [{d: 8.23, int: 2, mult: "d", lab: "H-orto (muy desapantallado)"}, {d: 7.70, int: 1, mult: "t", lab: "H-para"}, {d: 7.55, int: 2, mult: "t", lab: "H-meta"}],
+    cnmr: [{d: 148.3, type: "C"}, {d: 134.6, type: "CH"}, {d: 129.3, type: "CH"}, {d: 123.5, type: "CH"}],
+    ms: [[123, 45, "M+ (impar por 1 N)"], [93, 15, "[M-NO]+"], [77, 100, "[M-NO2]+ (C6H5+)"], [51, 42, "C4H3+"]] },
+
+  { id: 37, name: "p-Nitrotolueno", iupac: "1-Metil-4-nitrobenceno", formula: "C7H7NO2", mass: 137, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Intermedio",
+    svgType: "benzene_para", sub1: "NO2", sub4: "CH3",
+    ir: [[1518, "s", "ν_as(NO2)"], [1345, "s", "ν_s(NO2)"], [842, "s", "para-disust."]],
+    hnmr: [{d: 8.11, int: 2, mult: "d (J=8.6 Hz)", lab: "Ar-H (orto a NO2)"}, {d: 7.31, int: 2, mult: "d (J=8.6 Hz)", lab: "Ar-H (orto a CH3)"}, {d: 2.46, int: 3, mult: "s", lab: "Ar-CH3"}],
+    cnmr: [{d: 146.1, type: "C"}, {d: 145.9, type: "C"}, {d: 129.8, type: "CH"}, {d: 123.5, type: "CH"}, {d: 21.6, type: "CH3"}],
+    ms: [[137, 68, "M+ (impar)"], [107, 25, "[M-NO]+"], [91, 100, "[M-NO2]+ (tropilio)"]] },
+
+  { id: 38, name: "Estireno", iupac: "Etenilbenceno", formula: "C8H8", mass: 104, ihd: 5, family: "Aromáticos y Nitrocompuestos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CH=CH2",
+    ir: [[3082, "w", "ν(=C-H)"], [1630, "m", "ν(C=C) vinilo"], [990, "s", "δ(=C-H) trans"], [908, "s", "δ(=CH2) terminal"], [775, "s", "Ar monosust."]],
+    hnmr: [{d: 7.42, int: 2, mult: "d", lab: "H-orto"}, {d: 7.33, int: 2, mult: "t", lab: "H-meta"}, {d: 7.25, int: 1, mult: "t", lab: "H-para"}, {d: 6.73, int: 1, mult: "dd (J=17.6, 10.9 Hz)", lab: "Ar-CH="}, {d: 5.76, int: 1, mult: "d (J=17.6 Hz)", lab: "=CH (trans)"}, {d: 5.25, int: 1, mult: "d (J=10.9 Hz)", lab: "=CH (cis)"}],
+    cnmr: [{d: 137.6, type: "C"}, {d: 136.9, type: "CH"}, {d: 128.5, type: "CH"}, {d: 127.8, type: "CH"}, {d: 126.2, type: "CH"}, {d: 113.8, type: "CH2"}],
+    ms: [[104, 100, "M+"], [103, 45, "[M-H]+"], [78, 38, "[M-C2H2]+"]] },
+
+  { id: 39, name: "Mesitileno", iupac: "1,3,5-Trimetilbenceno", formula: "C9H12", mass: 120, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Intermedio",
+    svgType: "benzene_tri", sub1: "CH3", sub3: "CH3", sub5: "CH3",
+    ir: [[3015, "w", "ν(C-H) Ar"], [2918, "s", "ν(C-H) CH3"], [1608, "s", "ν(C=C) Ar"], [835, "s", "1,3,5-trisust."]],
+    hnmr: [{d: 6.80, int: 3, mult: "s", lab: "3 x Ar-H (simetría D3h)"}, {d: 2.27, int: 9, mult: "s", lab: "3 x Ar-CH3"}],
+    cnmr: [{d: 137.7, type: "C"}, {d: 127.0, type: "CH"}, {d: 21.2, type: "CH3"}],
+    ms: [[120, 72, "M+"], [105, 100, "[M-CH3]+"]] },
+
+  { id: 40, name: "p-Cloroanilina", iupac: "4-Cloroanilina", formula: "C6H6ClN", mass: 127, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Avanzado",
+    svgType: "benzene_para", sub1: "NH2", sub4: "Cl",
+    ir: [[3470, "m", "ν_as(N-H)"], [3380, "m", "ν_s(N-H)"], [1618, "s", "δ(N-H)"], [822, "s", "para-disust."]],
+    hnmr: [{d: 7.09, int: 2, mult: "d (J=8.7 Hz)", lab: "Ar-H (orto a Cl)"}, {d: 6.59, int: 2, mult: "d (J=8.7 Hz)", lab: "Ar-H (orto a NH2)"}, {d: 3.65, int: 2, mult: "s ancho", lab: "-NH2", exch: true}],
+    cnmr: [{d: 145.0, type: "C"}, {d: 129.1, type: "CH"}, {d: 123.1, type: "C"}, {d: 116.2, type: "CH"}],
+    ms: [[127, 100, "M+ (35Cl)"], [129, 32, "M+2 (37Cl, relación 3:1)"], [92, 22, "[M-Cl]+"]] },
+
+  // 41-48: Halogenuros Orgánicos
+  { id: 41, name: "Bromuro de Etilo", iupac: "Bromoetano", formula: "C2H5Br", mass: 108, ihd: 0, family: "Halogenuros Orgánicos", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "Br"],
+    ir: [[2975, "m", "ν(C-H)"], [1245, "s", "δ(CH2-Br)"], [560, "s", "ν(C-Br)"]],
+    hnmr: [{d: 3.43, int: 2, mult: "q (J=7.3 Hz)", lab: "-CH2-Br"}, {d: 1.67, int: 3, mult: "t (J=7.3 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 27.6, type: "CH2"}, {d: 19.1, type: "CH3"}],
+    ms: [[108, 95, "M+ (79Br)"], [110, 93, "M+2 (81Br, relación 1:1)"], [29, 100, "C2H5+"]] },
+
+  { id: 42, name: "1-Cloropropano", iupac: "1-Cloropropano", formula: "C3H7Cl", mass: 78, ihd: 0, family: "Halogenuros Orgánicos", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "CH2", "Cl"],
+    ir: [[2965, "s", "ν(C-H)"], [730, "s", "ν(C-Cl)"]],
+    hnmr: [{d: 3.51, int: 2, mult: "t (J=6.6 Hz)", lab: "-CH2-Cl"}, {d: 1.80, int: 2, mult: "sext (J=7.1 Hz)", lab: "-CH2-"}, {d: 1.03, int: 3, mult: "t (J=7.4 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 46.8, type: "CH2"}, {d: 25.9, type: "CH2"}, {d: 11.4, type: "CH3"}],
+    ms: [[78, 32, "M+ (35Cl)"], [80, 10, "M+2 (37Cl, 3:1)"], [43, 100, "C3H7+"]] },
+
+  { id: 43, name: "2-Bromopropano", iupac: "2-Bromopropano", formula: "C3H7Br", mass: 122, ihd: 0, family: "Halogenuros Orgánicos", diff: "Básico",
+    svgType: "branched", center: "CH(Br)", top: "CH3", left: "CH3", right: "H",
+    ir: [[2980, "m", "ν(C-H)"], [1380, "m", "doblete isopropilo"], [538, "s", "ν(C-Br)"]],
+    hnmr: [{d: 4.28, int: 1, mult: "sept (J=6.6 Hz)", lab: "-CH(Br)-"}, {d: 1.71, int: 6, mult: "d (J=6.6 Hz)", lab: "2 x -CH3"}],
+    cnmr: [{d: 44.5, type: "CH"}, {d: 28.4, type: "CH3"}],
+    ms: [[122, 22, "M+ (79Br)"], [124, 21, "M+2 (81Br, 1:1)"], [43, 100, "C3H7+"]] },
+
+  { id: 44, name: "Cloruro de Bencilo", iupac: "(Clorometil)benceno", formula: "C7H7Cl", mass: 126, ihd: 4, family: "Halogenuros Orgánicos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "CH2Cl",
+    ir: [[3032, "w", "ν(C-H) Ar"], [1265, "s", "δ(CH2-Cl)"], [698, "s", "ν(C-Cl) / Ar"]],
+    hnmr: [{d: 7.36, int: 5, mult: "m", lab: "Ar-H"}, {d: 4.58, int: 2, mult: "s", lab: "Ar-CH2-Cl"}],
+    cnmr: [{d: 137.5, type: "C"}, {d: 128.8, type: "CH"}, {d: 128.6, type: "CH"}, {d: 128.4, type: "CH"}, {d: 46.3, type: "CH2"}],
+    ms: [[126, 28, "M+ (35Cl)"], [128, 9, "M+2 (37Cl, 3:1)"], [91, 100, "[M-Cl]+ (tropilio)"]] },
+
+  { id: 45, name: "p-Dibromobenceno", iupac: "1,4-Dibromobenceno", formula: "C6H4Br2", mass: 234, ihd: 4, family: "Halogenuros Orgánicos", diff: "Intermedio",
+    svgType: "benzene_para", sub1: "Br", sub4: "Br",
+    ir: [[3080, "w", "ν(C-H) Ar"], [1470, "s", "ν(C=C) Ar"], [1068, "s", "ν(Ar-Br)"], [808, "s", "para-disust."]],
+    hnmr: [{d: 7.36, int: 4, mult: "s", lab: "4 x Ar-H (equivalentes por simetría)"}],
+    cnmr: [{d: 133.2, type: "CH"}, {d: 121.1, type: "C"}],
+    ms: [[234, 51, "M+ (79Br2)"], [236, 100, "M+2 (79Br81Br)"], [238, 49, "M+4 (81Br2, triplete 1:2:1)"], [155, 65, "[M-Br]+"]] },
+
+  { id: 46, name: "Clorobenceno", iupac: "Clorobenceno", formula: "C6H5Cl", mass: 112, ihd: 4, family: "Halogenuros Orgánicos", diff: "Básico",
+    svgType: "benzene_mono", sub1: "Cl",
+    ir: [[3070, "w", "ν(C-H) Ar"], [1582, "s", "ν(C=C) Ar"], [1085, "s", "ν(Ar-Cl)"], [740, "s", "Ar monosust."]],
+    hnmr: [{d: 7.32, int: 5, mult: "m", lab: "5 x Ar-H"}],
+    cnmr: [{d: 134.3, type: "C"}, {d: 129.7, type: "CH"}, {d: 128.6, type: "CH"}, {d: 126.4, type: "CH"}],
+    ms: [[112, 100, "M+ (35Cl)"], [114, 32, "M+2 (37Cl, 3:1)"], [77, 58, "[M-Cl]+ (C6H5+)"]] },
+
+  { id: 47, name: "1,2-Dicloroetano", iupac: "1,2-Dicloroetano", formula: "C2H4Cl2", mass: 98, ihd: 0, family: "Halogenuros Orgánicos", diff: "Básico",
+    svgType: "chain", nodes: ["Cl", "CH2", "CH2", "Cl"],
+    ir: [[2960, "w", "ν(C-H)"], [1232, "m", "δ(CH2-Cl)"], [710, "s", "ν(C-Cl)"]],
+    hnmr: [{d: 3.73, int: 4, mult: "s", lab: "Cl-CH2-CH2-Cl (simétrico)"}],
+    cnmr: [{d: 43.9, type: "CH2"}],
+    ms: [[98, 12, "M+ (35Cl2)"], [100, 8, "M+2 (9:6:1)"], [62, 100, "[M-HCl]+"], [49, 85, "CH2Cl+"]] },
+
+  { id: 48, name: "Cloroformo", iupac: "Triclorometano", formula: "CHCl3", mass: 118, ihd: 0, family: "Halogenuros Orgánicos", diff: "Básico",
+    svgType: "branched", center: "CH", top: "Cl", left: "Cl", right: "Cl",
+    ir: [[3019, "m", "ν(C-H)"], [1216, "s", "δ(C-H)"], [758, "s", "ν_as(C-Cl3)"]],
+    hnmr: [{d: 7.26, int: 1, mult: "s", lab: "CHCl3 (referencia estándar)"}],
+    cnmr: [{d: 77.2, type: "CH"}],
+    ms: [[118, 4, "M+"], [83, 100, "[M-Cl]+ (CH35Cl2+)"], [85, 65, "CH35Cl37Cl+"]] },
+
+  // 49-56: Éteres, Alquenos y Alquinos
+  { id: 49, name: "Éter Dietílico", iupac: "Etoxietano", formula: "C4H10O", mass: 74, ihd: 0, family: "Éteres, Alquenos y Alquinos", diff: "Básico",
+    svgType: "chain", nodes: ["CH3", "CH2", "O", "CH2", "CH3"],
+    ir: [[2978, "s", "ν(C-H)"], [2868, "s", "ν(C-H)"], [1120, "s", "ν_as(C-O-C) éter"]],
+    hnmr: [{d: 3.48, int: 4, mult: "q (J=7.0 Hz)", lab: "2 x -O-CH2-"}, {d: 1.21, int: 6, mult: "t (J=7.0 Hz)", lab: "2 x -CH3"}],
+    cnmr: [{d: 65.9, type: "CH2"}, {d: 15.3, type: "CH3"}],
+    ms: [[74, 30, "M+"], [59, 48, "[M-CH3]+ (ruptura α)"], [45, 42, "C2H5O+"], [31, 100, "CH2=OH+"]] },
+
+  { id: 50, name: "Tetrahidrofurano (THF)", iupac: "Oxolano", formula: "C4H8O", mass: 72, ihd: 1, family: "Éteres, Alquenos y Alquinos", diff: "Básico",
+    svgType: "cyclopentane", sub1: "O (hetero)",
+    ir: [[2975, "s", "ν(C-H)"], [2860, "s", "ν(C-H)"], [1070, "s", "ν(C-O-C) cíclico"]],
+    hnmr: [{d: 3.74, int: 4, mult: "m", lab: "2 x -O-CH2- (α)"}, {d: 1.85, int: 4, mult: "m", lab: "2 x -CH2- (β)"}],
+    cnmr: [{d: 67.9, type: "CH2"}, {d: 25.6, type: "CH2"}],
+    ms: [[72, 32, "M+"], [71, 28, "[M-H]+"], [42, 100, "[M-CH2O]+ (C3H6+)"]] },
+
+  { id: 51, name: "1,4-Dioxano", iupac: "1,4-Dioxaciclohexano", formula: "C4H8O2", mass: 88, ihd: 1, family: "Éteres, Alquenos y Alquinos", diff: "Intermedio",
+    svgType: "cyclohexane", sub1: "O1,O4",
+    ir: [[2960, "s", "ν(C-H)"], [2855, "s", "ν(C-H)"], [1122, "s", "ν(C-O-C)"], [875, "s", "respiración anillo"]],
+    hnmr: [{d: 3.71, int: 8, mult: "s", lab: "4 x -CH2-O- (todos equivalentes)"}],
+    cnmr: [{d: 67.1, type: "CH2"}],
+    ms: [[88, 35, "M+"], [58, 25, "[M-CH2O]+"], [28, 100, "C2H4+"]] },
+
+  { id: 52, name: "Ciclohexeno", iupac: "Ciclohexeno", formula: "C6H10", mass: 82, ihd: 2, family: "Éteres, Alquenos y Alquinos", diff: "Básico",
+    svgType: "cyclohexane", sub1: "C=C",
+    ir: [[3024, "m", "ν(=C-H) alqueno"], [2928, "s", "ν(C-H) sp3"], [1652, "w", "ν(C=C) cis"], [720, "s", "δ(=C-H) cis"]],
+    hnmr: [{d: 5.68, int: 2, mult: "m", lab: "-CH=CH-"}, {d: 1.99, int: 4, mult: "m", lab: "2 x -CH2- alílico"}, {d: 1.61, int: 4, mult: "m", lab: "2 x -CH2-"}],
+    cnmr: [{d: 127.2, type: "CH"}, {d: 25.3, type: "CH2"}, {d: 22.8, type: "CH2"}],
+    ms: [[82, 42, "M+"], [67, 100, "[M-CH3]+"], [54, 78, "[M-C2H4]+ (Retro-Diels-Alder)"]] },
+
+  { id: 53, name: "Fenilacetileno", iupac: "Etinilbenceno", formula: "C8H6", mass: 102, ihd: 6, family: "Éteres, Alquenos y Alquinos", diff: "Intermedio",
+    svgType: "benzene_mono", sub1: "C≡CH",
+    ir: [[3295, "s", "ν(≡C-H) alquino terminal"], [2110, "w", "ν(C≡C)"], [756, "s", "Ar monosust."]],
+    hnmr: [{d: 7.49, int: 2, mult: "d", lab: "H-orto"}, {d: 7.33, int: 3, mult: "m", lab: "H-meta/para"}, {d: 3.08, int: 1, mult: "s", lab: "-C≡C-H"}],
+    cnmr: [{d: 132.1, type: "CH"}, {d: 128.8, type: "CH"}, {d: 128.3, type: "CH"}, {d: 122.1, type: "C"}, {d: 83.6, type: "C (≡C-)"}, {d: 77.2, type: "CH (≡CH)"}],
+    ms: [[102, 100, "M+ (pico base)"], [76, 22, "[M-C2H2]+"]] },
+
+  { id: 54, name: "1-Hexino", iupac: "Hex-1-ino", formula: "C6H10", mass: 82, ihd: 2, family: "Éteres, Alquenos y Alquinos", diff: "Intermedio",
+    svgType: "chain", nodes: ["HC≡C", "CH2", "CH2", "CH2", "CH3"],
+    ir: [[3312, "s", "ν(≡C-H) terminal"], [2960, "s", "ν(C-H)"], [2118, "w", "ν(C≡C)"]],
+    hnmr: [{d: 2.18, int: 2, mult: "td", lab: "≡C-CH2-"}, {d: 1.93, int: 1, mult: "t (J=2.6 Hz)", lab: "H-C≡C-"}, {d: 1.48, int: 4, mult: "m", lab: "-CH2-CH2-"}, {d: 0.92, int: 3, mult: "t (J=7.2 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 84.7, type: "C"}, {d: 68.1, type: "CH"}, {d: 30.6, type: "CH2"}, {d: 21.8, type: "CH2"}, {d: 18.1, type: "CH2"}, {d: 13.5, type: "CH3"}],
+    ms: [[82, 2, "M+"], [67, 100, "[M-CH3]+"], [41, 48, "C3H5+"]] },
+
+  { id: 55, name: "terc-Butil Metil Éter (MTBE)", iupac: "2-Metoxi-2-metilpropano", formula: "C5H12O", mass: 88, ihd: 0, family: "Éteres, Alquenos y Alquinos", diff: "Básico",
+    svgType: "branched", center: "C(OCH3)", top: "CH3", left: "CH3", right: "CH3",
+    ir: [[2975, "s", "ν(C-H)"], [1365, "m", "δ(C(CH3)3)"], [1088, "s", "ν(C-O-C) éter"]],
+    hnmr: [{d: 3.22, int: 3, mult: "s", lab: "-OCH3"}, {d: 1.19, int: 9, mult: "s", lab: "-C(CH3)3"}],
+    cnmr: [{d: 72.7, type: "C"}, {d: 49.3, type: "CH3"}, {d: 26.9, type: "CH3"}],
+    ms: [[73, 100, "[M-CH3]+ ((CH3)2C=OCH3+)"], [57, 35, "C4H9+"]] },
+
+  { id: 56, name: "Cinamaldehído", iupac: "(2E)-3-Fenilprop-2-enal", formula: "C9H8O", mass: 132, ihd: 6, family: "Éteres, Alquenos y Alquinos", diff: "Avanzado",
+    svgType: "benzene_mono", sub1: "CH=CH-CHO",
+    ir: [[2815, "w", "ν(C-H) CHO"], [2742, "w", "doblete Fermi"], [1678, "s", "ν(C=O) α,β-insaturado"], [1626, "s", "ν(C=C) conjugado"], [972, "s", "alqueno trans"]],
+    hnmr: [{d: 9.71, int: 1, mult: "d (J=7.7 Hz)", lab: "-CHO"}, {d: 7.56, int: 2, mult: "m", lab: "H-orto"}, {d: 7.49, int: 1, mult: "d (J=16.0 Hz)", lab: "Ph-CH= (trans)"}, {d: 7.43, int: 3, mult: "m", lab: "H-meta/para"}, {d: 6.72, int: 1, mult: "dd (J=16.0, 7.7 Hz)", lab: "=CH-CHO"}],
+    cnmr: [{d: 193.7, type: "CH"}, {d: 152.8, type: "CH"}, {d: 134.0, type: "C"}, {d: 131.3, type: "CH"}, {d: 129.1, type: "CH"}, {d: 128.6, type: "CH"}, {d: 128.5, type: "CH"}],
+    ms: [[132, 82, "M+"], [131, 100, "[M-H]+"], [103, 55, "[M-CHO]+"], [77, 42, "C6H5+"]] },
+
+  // 57-64: Heterociclos y Fármacos
+  { id: 57, name: "Piridina", iupac: "Azina", formula: "C5H5N", mass: 79, ihd: 4, family: "Heterociclos y Fármacos", diff: "Básico",
+    svgType: "pyridine",
+    ir: [[3030, "w", "ν(C-H) Ar"], [1582, "s", "ν(C=C / C=N) anillo"], [1438, "s", "anillo piridina"], [702, "s", "δ(C-H) oop"]],
+    hnmr: [{d: 8.62, int: 2, mult: "d", lab: "H-2,6 (α a N, muy desapantallados)"}, {d: 7.68, int: 1, mult: "t", lab: "H-4 (γ)"}, {d: 7.29, int: 2, mult: "dd", lab: "H-3,5 (β)"}],
+    cnmr: [{d: 149.9, type: "CH"}, {d: 135.9, type: "CH"}, {d: 123.8, type: "CH"}],
+    ms: [[79, 100, "M+ (impar por 1 N)"], [52, 70, "[M-HCN]+ (C4H4+)"]] },
+
+  { id: 58, name: "Furfural", iupac: "Furano-2-carbaldehído", formula: "C5H4O2", mass: 96, ihd: 4, family: "Heterociclos y Fármacos", diff: "Intermedio",
+    svgType: "furan", sub2: "CHO",
+    ir: [[3130, "w", "ν(C-H) furano"], [2812, "m", "ν(C-H) CHO"], [1675, "s", "ν(C=O) conjugado"], [1466, "s", "anillo furano"]],
+    hnmr: [{d: 9.66, int: 1, mult: "s", lab: "-CHO"}, {d: 7.70, int: 1, mult: "d", lab: "H-5"}, {d: 7.26, int: 1, mult: "d", lab: "H-3"}, {d: 6.60, int: 1, mult: "dd", lab: "H-4"}],
+    cnmr: [{d: 177.9, type: "CH"}, {d: 153.0, type: "C"}, {d: 148.1, type: "CH"}, {d: 121.1, type: "CH"}, {d: 112.6, type: "CH"}],
+    ms: [[96, 100, "M+"], [95, 92, "[M-H]+"], [67, 15, "[M-CHO]+"]] },
+
+  { id: 59, name: "Paracetamol (Acetaminofén)", iupac: "N-(4-Hidroxifenil)etanamida", formula: "C8H9NO2", mass: 151, ihd: 5, family: "Heterociclos y Fármacos", diff: "Avanzado",
+    svgType: "benzene_para", sub1: "NHCOCH3", sub4: "OH",
+    ir: [[3325, "s", "ν(N-H) amida"], [3160, "s, br", "ν(O-H) fenol"], [1655, "s", "ν(C=O) Amida I"], [1515, "s", "ν(C=C) Ar"], [836, "s", "para-disust."]],
+    hnmr: [{d: 9.65, int: 1, mult: "s", lab: "-NH-CO-", exch: true}, {d: 9.15, int: 1, mult: "s", lab: "Ar-OH", exch: true}, {d: 7.34, int: 2, mult: "d (J=8.8 Hz)", lab: "Ar-H (orto a NH)"}, {d: 6.68, int: 2, mult: "d (J=8.8 Hz)", lab: "Ar-H (orto a OH)"}, {d: 1.98, int: 3, mult: "s", lab: "-COCH3"}],
+    cnmr: [{d: 167.8, type: "C"}, {d: 153.4, type: "C"}, {d: 131.3, type: "C"}, {d: 121.1, type: "CH"}, {d: 115.3, type: "CH"}, {d: 24.0, type: "CH3"}],
+    ms: [[151, 35, "M+ (impar por 1 N)"], [109, 100, "[M-CH2=C=O]+ (p-aminofenol)"], [80, 22, "[109-CHO]+"]] },
+
+  { id: 60, name: "Ácido Acetilsalicílico (Aspirina)", iupac: "Ácido 2-acetoxibenzoico", formula: "C9H8O4", mass: 180, ihd: 6, family: "Heterociclos y Fármacos", diff: "Avanzado",
+    svgType: "benzene_ortho", sub1: "COOH", sub2: "OCOCH3",
+    ir: [[3000, "s, vbr", "ν(O-H) ácido"], [1754, "s", "ν(C=O) éster fenólico"], [1690, "s", "ν(C=O) ácido carboxílico"], [1188, "s", "ν(C-O) acetato"]],
+    hnmr: [{d: 11.20, int: 1, mult: "s ancho", lab: "-COOH", exch: true}, {d: 8.12, int: 1, mult: "dd", lab: "H-6"}, {d: 7.62, int: 1, mult: "td", lab: "H-4"}, {d: 7.35, int: 1, mult: "t", lab: "H-5"}, {d: 7.14, int: 1, mult: "d", lab: "H-3"}, {d: 2.35, int: 3, mult: "s", lab: "-OCOCH3"}],
+    cnmr: [{d: 169.8, type: "C"}, {d: 169.5, type: "C"}, {d: 151.2, type: "C"}, {d: 134.9, type: "CH"}, {d: 132.5, type: "CH"}, {d: 126.2, type: "CH"}, {d: 124.0, type: "CH"}, {d: 122.2, type: "C"}, {d: 21.0, type: "CH3"}],
+    ms: [[180, 6, "M+"], [138, 82, "[M-CH2=C=O]+ (ác. salicílico)"], [120, 100, "[138-H2O]+"], [43, 55, "CH3CO+"]] },
+
+  { id: 61, name: "Benzocaína", iupac: "4-Aminobenzoato de etilo", formula: "C9H11NO2", mass: 165, ihd: 5, family: "Heterociclos y Fármacos", diff: "Avanzado",
+    svgType: "benzene_para", sub1: "COOCH2CH3", sub4: "NH2",
+    ir: [[3422, "m", "ν_as(N-H)"], [3342, "m", "ν_s(N-H)"], [1682, "s", "ν(C=O) éster p-amino"], [1278, "s", "ν(C-O)"], [842, "s", "para-disust."]],
+    hnmr: [{d: 7.86, int: 2, mult: "d (J=8.6 Hz)", lab: "Ar-H (orto a CO2Et)"}, {d: 6.64, int: 2, mult: "d (J=8.6 Hz)", lab: "Ar-H (orto a NH2)"}, {d: 4.31, int: 2, mult: "q (J=7.1 Hz)", lab: "-OCH2-"}, {d: 4.05, int: 2, mult: "s ancho", lab: "-NH2", exch: true}, {d: 1.36, int: 3, mult: "t (J=7.1 Hz)", lab: "-CH3"}],
+    cnmr: [{d: 166.7, type: "C"}, {d: 150.8, type: "C"}, {d: 131.6, type: "CH"}, {d: 120.1, type: "C"}, {d: 113.8, type: "CH"}, {d: 60.3, type: "CH2"}, {d: 14.4, type: "CH3"}],
+    ms: [[165, 58, "M+ (impar por 1 N)"], [137, 25, "[M-C2H4]+"], [120, 100, "[M-OEt]+ (H2N-C6H4-C≡O+)"], [92, 32, "[120-CO]+"]] },
+
+  { id: 62, name: "Vainillina", iupac: "4-Hidroxi-3-metoxibenzaldehído", formula: "C8H8O3", mass: 152, ihd: 5, family: "Heterociclos y Fármacos", diff: "Avanzado",
+    svgType: "benzene_tri", sub1: "CHO", sub3: "OCH3", sub4: "OH",
+    ir: [[3180, "s, br", "ν(O-H) fenol"], [2845, "w", "ν(C-H) CHO"], [1666, "s", "ν(C=O) aldehído"], [1510, "s", "ν(C=C) Ar"], [1266, "s", "ν(Ar-O)"]],
+    hnmr: [{d: 9.83, int: 1, mult: "s", lab: "-CHO"}, {d: 7.42, int: 2, mult: "m", lab: "H-2 y H-6"}, {d: 7.04, int: 1, mult: "d (J=8.2 Hz)", lab: "H-5"}, {d: 6.22, int: 1, mult: "s ancho", lab: "Ar-OH", exch: true}, {d: 3.97, int: 3, mult: "s", lab: "-OCH3"}],
+    cnmr: [{d: 190.9, type: "CH"}, {d: 151.7, type: "C"}, {d: 147.2, type: "C"}, {d: 129.9, type: "C"}, {d: 127.5, type: "CH"}, {d: 114.4, type: "CH"}, {d: 108.8, type: "CH"}, {d: 56.1, type: "CH3"}],
+    ms: [[152, 95, "M+"], [151, 100, "[M-H]+"], [123, 22, "[M-CHO]+"], [81, 28, "C5H5O+"]] },
+
+  { id: 63, name: "Ibuprofeno", iupac: "Ácido 2-(4-isobutilfenil)propanoico", formula: "C13H18O2", mass: 206, ihd: 5, family: "Heterociclos y Fármacos", diff: "Avanzado",
+    svgType: "benzene_para", sub1: "CH(CH3)COOH", sub4: "CH2CH(CH3)2",
+    ir: [[2955, "s, br", "ν(O-H) ácido + ν(C-H)"], [1710, "s", "ν(C=O) ácido carboxílico"], [1512, "m", "ν(C=C) Ar"], [848, "m", "para-disust."]],
+    hnmr: [{d: 11.10, int: 1, mult: "s ancho", lab: "-COOH", exch: true}, {d: 7.22, int: 2, mult: "d (J=8.1 Hz)", lab: "Ar-H"}, {d: 7.10, int: 2, mult: "d (J=8.1 Hz)", lab: "Ar-H"}, {d: 3.71, int: 1, mult: "q (J=7.2 Hz)", lab: "Ar-CH(CH3)-"}, {d: 2.45, int: 2, mult: "d (J=7.2 Hz)", lab: "Ar-CH2-"}, {d: 1.85, int: 1, mult: "non", lab: "-CH(CH3)2"}, {d: 1.50, int: 3, mult: "d (J=7.2 Hz)", lab: "CH-CH3"}, {d: 0.90, int: 6, mult: "d (J=6.6 Hz)", lab: "-CH(CH3)2"}],
+    cnmr: [{d: 180.9, type: "C"}, {d: 140.8, type: "C"}, {d: 137.0, type: "C"}, {d: 129.4, type: "CH"}, {d: 127.3, type: "CH"}, {d: 45.0, type: "CH"}, {d: 44.9, type: "CH2"}, {d: 30.1, type: "CH"}, {d: 22.4, type: "CH3"}, {d: 18.1, type: "CH3"}],
+    ms: [[206, 38, "M+"], [163, 100, "[M-C3H7]+ (ruptura bencílica iBu)"], [161, 88, "[M-COOH]+"], [119, 45, "C9H11+"]] },
+
+  { id: 64, name: "Indol", iupac: "1H-Indol", formula: "C8H7N", mass: 117, ihd: 6, family: "Heterociclos y Fármacos", diff: "Avanzado",
+    svgType: "indole",
+    ir: [[3405, "s", "ν(N-H) pirrólico agudo"], [3055, "w", "ν(C-H) Ar"], [1455, "s", "anillo indol"], [742, "s", "orto-disust. benceno"]],
+    hnmr: [{d: 8.10, int: 1, mult: "s ancho", lab: "N-H", exch: true}, {d: 7.66, int: 1, mult: "d", lab: "H-4"}, {d: 7.38, int: 1, mult: "d", lab: "H-7"}, {d: 7.19, int: 2, mult: "m", lab: "H-2 y H-6"}, {d: 7.12, int: 1, mult: "t", lab: "H-5"}, {d: 6.56, int: 1, mult: "s", lab: "H-3"}],
+    cnmr: [{d: 135.8, type: "C"}, {d: 127.9, type: "C"}, {d: 124.2, type: "CH"}, {d: 122.0, type: "CH"}, {d: 120.8, type: "CH"}, {d: 119.8, type: "CH"}, {d: 111.1, type: "CH"}, {d: 102.6, type: "CH"}],
+    ms: [[117, 100, "M+ (impar por 1 N, pico base)"], [90, 42, "[M-HCN]+"], [89, 30, "C7H5+"]] }
+];
+
+function renderMoleculeSVG(mol, width = 220, height = 145) {
+  const stroke = "#1C2331", accent = "#AA151B", hetero = "#1E3A8A";
+  const colorLabel = (txt) => !txt ? stroke : (txt.includes("O") || txt.includes("Br") || txt.includes("Cl") ? accent : (txt.includes("N") ? hetero : stroke));
+  let shapes = "";
+  const cx = width / 2, cy = height / 2;
+
+  if (["benzene_mono", "benzene_para", "benzene_ortho", "benzene_tri", "pyridine"].includes(mol.svgType)) {
+    const r = 34, pts = [];
+    for (let i = 0; i < 6; i++) {
+      const ang = (Math.PI / 180) * (60 * i - 90);
+      pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+    }
+    shapes += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="#FAF8F5" stroke="${stroke}" stroke-width="2.2"/>`;
+    shapes += `<circle cx="${cx}" cy="${cy}" r="${r * 0.56}" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="4,2"/>`;
+    if (mol.svgType === "pyridine") {
+      shapes += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="9" fill="#FFF"/><text x="${pts[0][0]}" y="${pts[0][1]+4}" text-anchor="middle" font-size="12" font-weight="800" fill="${hetero}">N</text>`;
+    }
+    if (mol.sub1) { shapes += `<line x1="${pts[0][0]}" y1="${pts[0][1]}" x2="${pts[0][0]}" y2="${pts[0][1]-18}" stroke="${stroke}" stroke-width="2"/><text x="${pts[0][0]}" y="${pts[0][1]-22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${colorLabel(mol.sub1)}">${mol.sub1}</text>`; }
+    if (mol.sub2) { shapes += `<line x1="${pts[1][0]}" y1="${pts[1][1]}" x2="${pts[1][0]+16}" y2="${pts[1][1]-9}" stroke="${stroke}" stroke-width="2"/><text x="${pts[1][0]+20}" y="${pts[1][1]-6}" text-anchor="start" font-size="11" font-weight="700" fill="${colorLabel(mol.sub2)}">${mol.sub2}</text>`; }
+    if (mol.sub3) { shapes += `<line x1="${pts[2][0]}" y1="${pts[2][1]}" x2="${pts[2][0]+16}" y2="${pts[2][1]+9}" stroke="${stroke}" stroke-width="2"/><text x="${pts[2][0]+20}" y="${pts[2][1]+13}" text-anchor="start" font-size="11" font-weight="700" fill="${colorLabel(mol.sub3)}">${mol.sub3}</text>`; }
+    if (mol.sub4) { shapes += `<line x1="${pts[3][0]}" y1="${pts[3][1]}" x2="${pts[3][0]}" y2="${pts[3][1]+18}" stroke="${stroke}" stroke-width="2"/><text x="${pts[3][0]}" y="${pts[3][1]+29}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${colorLabel(mol.sub4)}">${mol.sub4}</text>`; }
+    if (mol.sub5) { shapes += `<line x1="${pts[4][0]}" y1="${pts[4][1]}" x2="${pts[4][0]-16}" y2="${pts[4][1]+9}" stroke="${stroke}" stroke-width="2"/><text x="${pts[4][0]-20}" y="${pts[4][1]+13}" text-anchor="end" font-size="11" font-weight="700" fill="${colorLabel(mol.sub5)}">${mol.sub5}</text>`; }
+  } else if (mol.svgType === "cyclohexane") {
+    const r = 34, pts = [];
+    for (let i = 0; i < 6; i++) { const ang = (Math.PI / 180) * (60 * i - 90); pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]); }
+    shapes += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="#FAF8F5" stroke="${stroke}" stroke-width="2.2"/>`;
+    if (mol.sub1 === "C=C") shapes += `<line x1="${pts[0][0]+3}" y1="${pts[0][1]+5}" x2="${pts[1][0]-3}" y2="${pts[1][1]+3}" stroke="${accent}" stroke-width="2.2"/>`;
+    else if (mol.sub1 === "O1,O4") [0, 3].forEach(idx => { shapes += `<circle cx="${pts[idx][0]}" cy="${pts[idx][1]}" r="8" fill="#FFF"/><text x="${pts[idx][0]}" y="${pts[idx][1]+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${accent}">O</text>`; });
+    else if (mol.sub1) { shapes += `<line x1="${pts[0][0]}" y1="${pts[0][1]}" x2="${pts[0][0]}" y2="${pts[0][1]-18}" stroke="${stroke}" stroke-width="2"/><text x="${pts[0][0]}" y="${pts[0][1]-22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${colorLabel(mol.sub1)}">${mol.sub1}</text>`; }
+  } else if (mol.svgType === "cyclopentane" || mol.svgType === "furan") {
+    const r = 34, pts = [];
+    for (let i = 0; i < 5; i++) { const ang = (Math.PI / 180) * (72 * i - 90); pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]); }
+    shapes += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="#FAF8F5" stroke="${stroke}" stroke-width="2.2"/>`;
+    if (mol.svgType === "furan" || mol.sub1 === "O (hetero)") { shapes += `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="8" fill="#FFF"/><text x="${pts[0][0]}" y="${pts[0][1]+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${accent}">O</text>`; }
+    if (mol.svgType === "furan") {
+      shapes += `<line x1="${pts[1][0]-4}" y1="${pts[1][1]+2}" x2="${pts[2][0]-3}" y2="${pts[2][1]-3}" stroke="${stroke}" stroke-width="1.8"/><line x1="${pts[3][0]+3}" y1="${pts[3][1]-3}" x2="${pts[4][0]+4}" y2="${pts[4][1]+2}" stroke="${stroke}" stroke-width="1.8"/>`;
+      shapes += `<line x1="${pts[1][0]}" y1="${pts[1][1]}" x2="${pts[1][0]+18}" y2="${pts[1][1]-8}" stroke="${stroke}" stroke-width="2"/><text x="${pts[1][0]+21}" y="${pts[1][1]-5}" text-anchor="start" font-size="11" font-weight="700" fill="${accent}">${mol.sub2}</text>`;
+    } else if (mol.sub1 === "=O") {
+      shapes += `<line x1="${pts[0][0]-2}" y1="${pts[0][1]}" x2="${pts[0][0]-2}" y2="${pts[0][1]-18}" stroke="${accent}" stroke-width="2"/><line x1="${pts[0][0]+2}" y1="${pts[0][1]}" x2="${pts[0][0]+2}" y2="${pts[0][1]-18}" stroke="${accent}" stroke-width="2"/><text x="${pts[0][0]}" y="${pts[0][1]-22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${accent}">O</text>`;
+    }
+  } else if (mol.svgType === "indole") {
+    shapes += `<polygon points="75,45 105,62 105,96 75,113 45,96 45,62" fill="#FAF8F5" stroke="${stroke}" stroke-width="2.1"/><circle cx="75" cy="79" r="18" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="3,2"/><polyline points="105,62 138,52 156,79 138,106 105,96" fill="none" stroke="${stroke}" stroke-width="2.1"/><circle cx="138" cy="106" r="9" fill="#FFF"/><text x="138" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="${hetero}">NH</text>`;
+  } else if (mol.svgType === "branched") {
+    shapes += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-34}" stroke="${stroke}" stroke-width="2.1"/><line x1="${cx}" y1="${cy}" x2="${cx-44}" y2="${cy+24}" stroke="${stroke}" stroke-width="2.1"/><line x1="${cx}" y1="${cy}" x2="${cx+44}" y2="${cy+24}" stroke="${stroke}" stroke-width="2.1"/><rect x="${cx-24}" y="${cy-11}" width="48" height="22" rx="4" fill="#FFF"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${colorLabel(mol.center)}">${mol.center}</text><text x="${cx}" y="${cy-39}" text-anchor="middle" font-size="11" font-weight="700" fill="${colorLabel(mol.top)}">${mol.top}</text><text x="${cx-48}" y="${cy+34}" text-anchor="end" font-size="11" font-weight="700" fill="${colorLabel(mol.left)}">${mol.left}</text><text x="${cx+48}" y="${cy+34}" text-anchor="start" font-size="11" font-weight="700" fill="${colorLabel(mol.right)}">${mol.right}</text>`;
+  } else {
+    const nodes = mol.nodes || ["CH3", "CH2", "OH"];
+    const stepX = Math.min(38, (width - 50) / Math.max(1, nodes.length - 1));
+    const startX = cx - ((nodes.length - 1) * stepX) / 2;
+    const coords = nodes.map((_, i) => [startX + i * stepX, cy + (i % 2 === 0 ? 12 : -12)]);
+    for (let i = 0; i < coords.length - 1; i++) shapes += `<line x1="${coords[i][0]}" y1="${coords[i][1]}" x2="${coords[i+1][0]}" y2="${coords[i+1][1]}" stroke="${stroke}" stroke-width="2.2"/>`;
+    coords.forEach((pt, idx) => { shapes += `<rect x="${pt[0]-18}" y="${pt[1]-9}" width="36" height="18" rx="4" fill="#FFF"/><text x="${pt[0]}" y="${pt[1]+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${colorLabel(nodes[idx])}">${nodes[idx]}</text>`; });
+  }
+  return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${shapes}</svg>`;
+}
+
+let filteredMols = [...MOLECULES], currentIdx = 0, currentSpec = "ir", d2oActive = false, examMode = true;
+
+function switchMainTab(tabId) {
+  document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+}
+
+function initApp() {
+  const families = [...new Set(MOLECULES.map(m => m.family))];
+  const famSel = document.getElementById("familyFilter");
+  const quickDiv = document.getElementById("familyQuickLinks");
+  families.forEach(fam => {
+    const count = MOLECULES.filter(m => m.family === fam).length;
+    const opt = document.createElement("option");
+    opt.value = fam; opt.textContent = `${fam} (${count})`; famSel.appendChild(opt);
+    const btn = document.createElement("button");
+    btn.className = "btn-secondary"; btn.textContent = `${fam} (${count})`;
+    btn.onclick = () => { famSel.value = fam; filterMolecules(); switchMainTab("entrenador"); };
+    quickDiv.appendChild(btn);
+  });
+  populateMolDropdown(); loadMoleculeByIndex(0); updateSimulator(); calcIHD();
+}
+
+function populateMolDropdown() {
+  const sel = document.getElementById("molSelect"); sel.innerHTML = "";
+  filteredMols.forEach((m, idx) => {
+    const opt = document.createElement("option"); opt.value = idx;
+    opt.textContent = examMode ? `#${m.id} · ${m.formula} (${m.diff})` : `#${m.id} · ${m.name} (${m.formula})`;
+    sel.appendChild(opt);
+  });
+}
+
+function filterMolecules() {
+  const fam = document.getElementById("familyFilter").value;
+  filteredMols = fam === "ALL" ? [...MOLECULES] : MOLECULES.filter(m => m.family === fam);
+  currentIdx = 0; populateMolDropdown(); loadMoleculeByIndex(0);
+}
+
+function toggleExamMode() {
+  examMode = !examMode;
+  document.getElementById("btnModeToggle").textContent = examMode ? "Modo Examen: ACTIVADO" : "Modo Estudio: ACTIVADO";
+  populateMolDropdown(); loadMoleculeByIndex(currentIdx);
+}
+
+function prevMolecule() { currentIdx = (currentIdx - 1 + filteredMols.length) % filteredMols.length; loadMoleculeByIndex(currentIdx); }
+function nextMolecule() { currentIdx = (currentIdx + 1) % filteredMols.length; loadMoleculeByIndex(currentIdx); }
+function randomMolecule() { currentIdx = Math.floor(Math.random() * filteredMols.length); loadMoleculeByIndex(currentIdx); }
+
+function loadMoleculeByIndex(idx) {
+  currentIdx = idx; document.getElementById("molSelect").value = idx;
+  const mol = filteredMols[idx]; d2oActive = false;
+  document.getElementById("btnD2O").textContent = "Añadir D₂O (Intercambio -OH / -NH): OFF";
+  document.getElementById("btnD2O").classList.remove("active-toggle");
+  document.getElementById("molBadge").textContent = `Problema #${mol.id} / 64`;
+  document.getElementById("molDifficulty").textContent = `Nivel ${mol.diff}`;
+  document.getElementById("molHeaderTitle").textContent = examMode ? `Compuesto Incógnita #${mol.id}` : mol.name;
+  document.getElementById("molFormula").innerHTML = mol.formula.replace(/(\d+)/g, "<sub>$1</sub>");
+  document.getElementById("molIHD").textContent = `${mol.ihd} ${mol.ihd >= 4 ? "(Posible anillo aromático)" : ""}`;
+  document.getElementById("molMass").textContent = `m/z ${mol.mass} (${mol.mass % 2 !== 0 ? "Impar → N impar" : "Par → 0 o N par"})`;
+  document.getElementById("molFamily").textContent = mol.family;
+  const revBox = document.getElementById("revealedStructureBox");
+  if (!examMode) {
+    revBox.style.display = "block";
+    document.getElementById("revealedName").textContent = mol.name;
+    document.getElementById("revealedIUPAC").textContent = `IUPAC: ${mol.iupac}`;
+    document.getElementById("revealedSVG").innerHTML = renderMoleculeSVG(mol, 220, 140);
+  } else { revBox.style.display = "none"; }
+  renderCurrentSpectrum(); buildQuizOptions(mol);
+}
+
+function revealSolution() {
+  const mol = filteredMols[currentIdx];
+  document.getElementById("revealedStructureBox").style.display = "block";
+  document.getElementById("revealedName").textContent = mol.name;
+  document.getElementById("revealedIUPAC").textContent = `IUPAC: ${mol.iupac}`;
+  document.getElementById("revealedSVG").innerHTML = renderMoleculeSVG(mol, 220, 140);
+}
+
+function switchSpectrum(specType) {
+  currentSpec = specType;
+  document.querySelectorAll(".spec-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.spec === specType));
+  document.getElementById("nmrControls").style.display = (specType === "hnmr") ? "flex" : "none";
+  renderCurrentSpectrum();
+}
+
+function toggleD2O() {
+  d2oActive = !d2oActive;
+  const btn = document.getElementById("btnD2O");
+  btn.textContent = d2oActive ? "D₂O Añadido (Señales lábiles intercambiadas): ON" : "Añadir D₂O (Intercambio -OH / -NH): OFF";
+  btn.classList.toggle("active-toggle", d2oActive);
+  renderCurrentSpectrum();
+}
+
+function renderCurrentSpectrum() {
+  const mol = filteredMols[currentIdx];
+  const container = document.getElementById("spectrumCanvasContainer");
+  const tableDiv = document.getElementById("spectrumTableContainer");
+
+  if (currentSpec === "ir") {
+    const mapX = (wn) => wn >= 2000 ? 55 + ((4000 - wn) / 2000) * 240 : 295 + ((2000 - wn) / 1600) * 375;
+    let paths = `<path d="M 55 42`;
+    [...mol.ir].sort((a, b) => b[0] - a[0]).forEach(([wn, inten]) => {
+      const x = mapX(wn), depth = inten.includes("s") ? 215 : (inten.includes("m") ? 145 : 85), w = inten.includes("vbr") ? 36 : (inten.includes("br") ? 22 : 7);
+      paths += ` L ${x - w} 44 Q ${x} ${44 + depth} ${x + w} 44`;
+    });
+    paths += ` L 670 42" fill="none" stroke="#1C2331" stroke-width="2"/>`;
+    let ticks = "";
+    [4000, 3500, 3000, 2500, 2000, 1800, 1600, 1400, 1200, 1000, 800, 600, 400].forEach(wn => {
+      const x = mapX(wn); ticks += `<line x1="${x}" y1="265" x2="${x}" y2="272" stroke="#5C6470"/><text x="${x}" y="286" text-anchor="middle" font-size="10.5" fill="#5C6470">${wn}</text>`;
+    });
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 305"><rect x="55" y="25" width="615" height="240" fill="#FAF8F5" stroke="#CBD5E1"/><line x1="295" y1="25" x2="295" y2="265" stroke="#AA151B" stroke-dasharray="4,3"/><text x="295" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#AA151B">Cambio escala (2000 cm⁻¹)</text><text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Transmitancia (%T)</text><text x="360" y="301" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Número de onda ν̃ (cm⁻¹)</text>${ticks}${paths}</svg>`;
+    tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>Banda (cm⁻¹)</th><th>Intensidad</th><th>Asignación</th></tr></thead><tbody>${mol.ir.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${examMode ? "Grupo funcional a identificar" : r[2]}</td></tr>`).join("")}</tbody></table>`;
+  } else if (currentSpec === "hnmr") {
+    const mapX = (ppm) => 660 - (ppm / 12.5) * 600;
+    let peaks = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1C2331" stroke-width="1.8"/>`;
+    const xSol = mapX(7.26);
+    peaks += `<line x1="${xSol}" y1="250" x2="${xSol}" y2="225" stroke="#94A3B8" stroke-width="1.3"/><text x="${xSol}" y="220" text-anchor="middle" font-size="9" fill="#64748B">CDCl₃</text>`;
+    mol.hnmr.forEach(sig => {
+      if (d2oActive && sig.exch) return;
+      const x = mapX(sig.d), h = Math.min(195, 38 + sig.int * 24), m = sig.mult;
+      if (m.startsWith("d")) peaks += `<line x1="${x-2}" y1="250" x2="${x-2}" y2="${250-h}" stroke="#1E3A8A" stroke-width="1.8"/><line x1="${x+2}" y1="250" x2="${x+2}" y2="${250-h}" stroke="#1E3A8A" stroke-width="1.8"/>`;
+      else if (m.startsWith("t")) peaks += `<line x1="${x-3}" y1="250" x2="${x-3}" y2="${250-h*0.55}" stroke="#1E3A8A" stroke-width="1.6"/><line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="#1E3A8A" stroke-width="1.8"/><line x1="${x+3}" y1="250" x2="${x+3}" y2="${250-h*0.55}" stroke="#1E3A8A" stroke-width="1.6"/>`;
+      else if (m.startsWith("q")) [-4.5, -1.5, 1.5, 4.5].forEach((dx, i) => peaks += `<line x1="${x+dx}" y1="250" x2="${x+dx}" y2="${250-h*((i===1||i===2)?1:0.4)}" stroke="#1E3A8A" stroke-width="1.6"/>`);
+      else peaks += `<line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="${sig.exch ? "#AA151B" : "#1E3A8A"}" stroke-width="2"/>`;
+      peaks += `<text x="${x}" y="${244-h}" text-anchor="middle" font-size="10" font-weight="700" fill="#AA151B">${sig.int}H</text>`;
+    });
+    let ticks = "";
+    for (let p = 0; p <= 12; p++) { const x = mapX(p); ticks += `<line x1="${x}" y1="250" x2="${x}" y2="257" stroke="#5C6470"/><text x="${x}" y="272" text-anchor="middle" font-size="10.5" fill="#5C6470">${p}</text>`; }
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Desplazamiento Químico δ (ppm) · ¹H-RMN</text>${ticks}${peaks}</svg>`;
+    tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>δ (ppm)</th><th>Integración</th><th>Multiplicidad</th><th>Estado D₂O / Asignación</th></tr></thead><tbody>${mol.hnmr.map(s => `<tr><td><strong>${s.d.toFixed(2)}</strong></td><td>${s.int}H</td><td>${s.mult}</td><td>${s.exch ? (d2oActive ? "<span style='color:#AA151B;font-weight:700;'>Desaparece con D₂O</span>" : "Intercambiable con D₂O") : (examMode ? "Señal no lábil" : s.lab)}</td></tr>`).join("")}</tbody></table>`;
+  } else if (currentSpec === "cnmr") {
+    const mapX = (ppm) => 660 - (ppm / 225) * 600;
+    let peaks = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1C2331" stroke-width="1.8"/>`;
+    mol.cnmr.forEach(c => { const x = mapX(c.d), h = c.type === "C" ? 110 : 175; peaks += `<line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="#0F766E" stroke-width="2.2"/><text x="${x}" y="${244-h}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">${c.type}</text>`; });
+    let ticks = "";
+    for (let p = 0; p <= 220; p += 20) { const x = mapX(p); ticks += `<line x1="${x}" y1="250" x2="${x}" y2="257" stroke="#5C6470"/><text x="${x}" y="272" text-anchor="middle" font-size="10.5" fill="#5C6470">${p}</text>`; }
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Desplazamiento Químico δ (ppm) · ¹³C-RMN Desacoplado</text>${ticks}${peaks}</svg>`;
+    tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>δ ¹³C (ppm)</th><th>DEPT-135</th><th>Entorno Químico</th></tr></thead><tbody>${mol.cnmr.map(c => `<tr><td><strong>${c.d.toFixed(1)}</strong></td><td>${c.type === "C" ? "Ausente (C cuaternario)" : (c.type === "CH2" ? "Negativa (CH₂)" : "Positiva (" + c.type + ")")}</td><td>${c.d > 160 ? "Carbonilo / heteroaromático" : (c.d > 105 ? "Carbono sp²" : "Carbono sp³")}</td></tr>`).join("")}</tbody></table>`;
+  } else if (currentSpec === "2d") {
+    const mapHX = (ppm) => 630 - (ppm / 11) * 540, mapCY = (ppm) => 30 + (ppm / 210) * 210;
+    let dots = "";
+    mol.hnmr.filter(h => !h.exch).forEach((h, idx) => { const cMatch = mol.cnmr[idx % mol.cnmr.length], cx = mapHX(h.d), cy = mapCY(cMatch.d); dots += `<circle cx="${cx}" cy="${cy}" r="6" fill="#AA151B" opacity="0.82"/><text x="${cx+9}" y="${cy+4}" font-size="9.5" fill="#1C2331">(${h.d.toFixed(1)}, ${cMatch.d.toFixed(0)})</text>`; });
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="90" y="25" width="540" height="225" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">F2: δ ¹H (ppm) · Mapa 2D HSQC (¹J_CH)</text><text x="25" y="140" transform="rotate(-90 25 140)" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">F1: δ ¹³C (ppm)</text>${dots}</svg>`;
+    tableDiv.innerHTML = `<p style="padding:0.6rem; font-size:0.88rem; color:var(--muted);">Cada punto rojo representa un acoplamiento directo C–H a 1 enlace en HSQC.</p>`;
+  } else if (currentSpec === "ms") {
+    const maxMz = Math.max(mol.mass + 15, 120), mapX = (mz) => 65 + (mz / maxMz) * 595;
+    let bars = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1C2331" stroke-width="1.8"/>`;
+    mol.ms.forEach(([mz, abund]) => { const x = mapX(mz), h = (abund / 100) * 195; bars += `<line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="${abund === 100 ? "#AA151B" : "#1C2331"}" stroke-width="3"/><text x="${x}" y="${244-h}" text-anchor="middle" font-size="10" font-weight="700" fill="#1C2331">${mz}</text>`; });
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="20" y="140" transform="rotate(-90 20 140)" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Abundancia (%)</text><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Relación masa/carga (m/z) · EM-EI</text>${bars}</svg>`;
+    tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>Fragmento m/z</th><th>Abundancia (%)</th><th>Interpretación</th></tr></thead><tbody>${mol.ms.map(f => `<tr><td><strong>${f[0]}</strong></td><td>${f[1]} %</td><td>${examMode && !f[2].includes("M+") ? "Fragmento diagnóstico" : f[2]}</td></tr>`).join("")}</tbody></table>`;
+  }
+}
+
+function buildQuizOptions(correctMol) {
+  const optionsDiv = document.getElementById("quizOptions"), fb = document.getElementById("quizFeedback");
+  fb.className = "feedback-banner"; fb.textContent = "";
+  const distractors = MOLECULES.filter(m => m.id !== correctMol.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+  const choices = [correctMol, ...distractors].sort(() => 0.5 - Math.random());
+  optionsDiv.innerHTML = choices.map(ch => `<div class="option-card" onclick="checkQuizAnswer(this, ${ch.id === correctMol.id}, '${correctMol.name.replace(/'/g, "\\'")}', '${correctMol.formula}')">${renderMoleculeSVG(ch, 180, 120)}<div style="font-weight:700; font-size:0.9rem; margin-top:0.25rem;">${ch.name}</div><div style="font-size:0.8rem; color:var(--muted);">${ch.formula}</div></div>`).join("");
+}
+
+function checkQuizAnswer(el, isCorrect, correctName, formula) {
+  const fb = document.getElementById("quizFeedback");
+  document.querySelectorAll(".option-card").forEach(c => c.classList.remove("correct", "wrong"));
+  if (isCorrect) { el.classList.add("correct"); fb.className = "feedback-banner feedback-ok show"; fb.textContent = `¡Correcto! La estructura corresponde a ${correctName} (${formula}).`; revealSolution(); }
+  else { el.classList.add("wrong"); fb.className = "feedback-banner feedback-err show"; fb.textContent = `Incorrecto. Revisa la fórmula molecular (${formula}), el IHD y los grupos funcionales.`; }
+}
+
+function applyBondPreset() {
+  const [m1, m2, k] = document.getElementById("bondPreset").value.split(",").map(Number);
+  document.getElementById("simM1").value = m1; document.getElementById("simM2").value = m2; document.getElementById("simK").value = k;
+  updateSimulator();
+}
+
+function updateSimulator() {
+  const m1 = parseFloat(document.getElementById("simM1").value), m2 = parseFloat(document.getElementById("simM2").value), k = parseFloat(document.getElementById("simK").value);
+  document.getElementById("valM1").textContent = m1.toFixed(1); document.getElementById("valM2").textContent = m2.toFixed(1); document.getElementById("valK").textContent = k;
+  const mu = (m1 * m2) / (m1 + m2), wn = Math.round(130.316 * Math.sqrt(k / mu));
+  document.getElementById("simWavenumber").textContent = `${wn} cm⁻¹`;
+  document.getElementById("simMu").textContent = `Masa reducida μ = ${mu.toFixed(3)} uma`;
+  document.getElementById("simRegion").textContent = wn >= 2500 ? "Región X–H (4000–2500 cm⁻¹)" : (wn >= 2000 ? "Región Triples Enlaces (2500–2000 cm⁻¹)" : (wn >= 1500 ? "Región Dobles Enlaces (2000–1500 cm⁻¹)" : "Huella Dactilar (< 1500 cm⁻¹)"));
+  const clamped = Math.max(400, Math.min(4000, wn)), x = 20 + ((4000 - clamped) / 3600) * 260;
+  document.getElementById("simMiniSpectrum").innerHTML = `<svg width="100%" height="75" viewBox="0 0 300 75"><rect x="20" y="5" width="260" height="50" fill="#FAF8F5" stroke="#CBD5E1"/><path d="M 20 12 L ${x-6} 12 Q ${x} 52 ${x+6} 12 L 280 12" fill="none" stroke="#AA151B" stroke-width="2.2"/><text x="20" y="68" font-size="9" fill="#5C6470">4000</text><text x="150" y="68" text-anchor="middle" font-size="9" fill="#5C6470">2000 cm⁻¹</text><text x="280" y="68" text-anchor="end" font-size="9" fill="#5C6470">400</text></svg>`;
+}
+
+function calcIHD() {
+  const c = parseInt(document.getElementById("calcC").value || 0, 10), h = parseInt(document.getElementById("calcH").value || 0, 10), n = parseInt(document.getElementById("calcN").value || 0, 10), o = parseInt(document.getElementById("calcO").value || 0, 10), x = parseInt(document.getElementById("calcX").value || 0, 10);
+  const ihd = c + 1 - (h + x - n) / 2, mass = c * 12 + h * 1 + n * 14 + o * 16 + x * 35;
+  let interp = "Compuesto saturado acíclico.";
+  if (ihd < 0 || !Number.isInteger(ihd)) interp = "Fórmula no válida químicamente.";
+  else if (ihd === 1) interp = "1 insaturación: 1 doble enlace o 1 anillo.";
+  else if (ihd === 2) interp = "2 insaturaciones: 1 triple enlace, 2 dobles enlaces o 2 anillos.";
+  else if (ihd === 3) interp = "3 insaturaciones: sistema poliénico o cicloalqueno carbonílico.";
+  else if (ihd >= 4) interp = `IHD = ${ihd} (≥ 4): Muy probable presencia de anillo bencénico (4 insaturaciones)${ihd > 4 ? ` + ${ihd - 4} insaturación(es) extra` : ""}.`;
+  document.getElementById("ihdResultBox").innerHTML = `<div style="font-size:1.1rem; font-weight:800; color:var(--indigo); margin-bottom:0.3rem;">IHD = ${ihd} · Masa Nominal ≈ ${mass} uma (${n % 2 === 0 ? "Par: 0 o N par" : "Impar: N impar"})</div><div>${interp}</div>`;
+}
+
+window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>
+                                 
