@@ -4,198 +4,569 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpecLab · Plataforma Universitaria de Espectroscopia Analítica (IR, RMN y Masas)</title>
-  <meta name="description" content="Plataforma interactiva universitaria de elucidación estructural: FT-IR, 1H-RMN, 13C-RMN, 2D HSQC y EM." />
+  <meta name="description" content="Plataforma interactiva universitaria de elucidación estructural en Química Orgánica: 64 compuestos con estructuras SVG, espectros FT-IR, 1H-RMN, 13C-RMN/DEPT, 2D COSY/HSQC, EM-EI y exámenes teóricos." />
+  <meta name="keywords" content="espectroscopia, quimica organica, RMN, IR, FT-IR, espectrometria de masas, elucidacion estructural, universidad, COSY, HSQC, DEPT" />
   <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#FAF8F5; --surface:#FFFFFF; --surface-alt:#F3EFEA; --border:#E2DCD2; --text:#1C2331; --muted:#5C6470; --crimson:#AA151B; --crimson-soft:#FDF2F2; --gold-soft:#FEF9E7; --indigo:#1E3A8A; --emerald:#0F766E; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
-    .nav-wrap { max-width:1200px; margin:0 auto; padding:0.75rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; }
-    .brand { font-weight:800; font-size:1.15rem; color:var(--crimson); display:flex; align-items:center; gap:0.5rem; }
-    .brand span { color:var(--text); font-size:0.82rem; background:var(--surface-alt); padding:0.2rem 0.5rem; border-radius:6px; }
-    .nav-tabs { display:flex; flex-wrap:wrap; gap:0.35rem; }
-    .nav-btn { background:transparent; border:none; padding:0.45rem 0.85rem; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; color:var(--muted); }
-    .nav-btn:hover { background:var(--surface-alt); color:var(--text); }
-    .nav-btn.active { background:var(--crimson); color:#FFF; }
-    main { max-width:1200px; margin:1.25rem auto; padding:0 1.25rem 3rem; }
-    .tab-section { display:none; }
-    .tab-section.active { display:block; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1.15rem; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
-    .hero { background:linear-gradient(135deg,#FFF 0%,#FDF2F2 100%); border-left:5px solid var(--crimson); }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
-    .btn-primary { background:var(--crimson); color:#FFF; border:none; padding:0.55rem 1rem; border-radius:8px; font-weight:700; cursor:pointer; }
-    .btn-secondary { background:var(--surface-alt); color:var(--text); border:1px solid var(--border); padding:0.48rem 0.85rem; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.85rem; }
-    .btn-secondary.active-toggle { background:var(--crimson-soft); border-color:var(--crimson); color:var(--crimson); }
-    .toolbar { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
-    select, input[type="number"] { padding:0.48rem 0.7rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); font-size:0.88rem; }
-    .badge { display:inline-block; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.78rem; font-weight:700; background:var(--gold-soft); color:#855800; }
-    .badge-crimson { background:var(--crimson-soft); color:var(--crimson); }
-    .meta-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.75rem; background:var(--surface-alt); padding:0.8rem; border-radius:8px; margin:0.8rem 0; }
-    .meta-item span { display:block; font-size:0.74rem; color:var(--muted); text-transform:uppercase; font-weight:700; }
-    .spec-tabs { display:flex; flex-wrap:wrap; gap:0.4rem; border-bottom:1px solid var(--border); padding-bottom:0.6rem; margin-bottom:0.9rem; }
-    .spec-tab-btn { background:var(--surface-alt); border:1px solid var(--border); padding:0.42rem 0.8rem; border-radius:7px; font-weight:700; font-size:0.84rem; cursor:pointer; }
-    .spec-tab-btn.active { background:var(--indigo); color:#FFF; border-color:var(--indigo); }
-    .spectrum-svg { width:100%; height:auto; max-height:310px; display:block; }
-    .data-table { width:100%; border-collapse:collapse; margin-top:0.8rem; font-size:0.86rem; }
-    .data-table th, .data-table td { border:1px solid var(--border); padding:0.48rem 0.65rem; text-align:left; }
-    .data-table th { background:var(--surface-alt); }
-    .options-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.8rem; margin-top:0.9rem; }
-    .option-card { border:2px solid var(--border); border-radius:10px; padding:0.7rem; text-align:center; cursor:pointer; background:var(--surface); }
-    .option-card:hover { border-color:var(--indigo); }
-    .option-card.correct { border-color:var(--emerald); background:#ECFDF5; }
-    .option-card.wrong { border-color:var(--crimson); background:var(--crimson-soft); }
-    .feedback-banner { margin-top:0.8rem; padding:0.7rem 0.95rem; border-radius:8px; font-weight:700; display:none; }
-    .feedback-banner.show { display:block; }
-    .feedback-ok { background:#ECFDF5; color:#065F46; }
-    .feedback-err { background:var(--crimson-soft); color:var(--crimson); }
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F4EFE6;
+      --border: #E2D9C8;
+      --text: #1A202C;
+      --muted: #5A6475;
+      --crimson: #AA151B;
+      --crimson-dark: #820E13;
+      --crimson-soft: #FDF2F2;
+      --gold: #C68B00;
+      --gold-soft: #FEF8E6;
+      --indigo: #1E3A8A;
+      --indigo-soft: #EFF6FF;
+      --emerald: #0F766E;
+      --emerald-soft: #ECFDF5;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(26, 32, 44, 0.05);
+      --shadow-md: 0 6px 20px rgba(26, 32, 44, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* Navegación Editorial Superior */
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--crimson);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-family: "Newsreader", serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 6px rgba(170, 21, 27, 0.25);
+    }
+    .brand-title { font-family: "Newsreader", serif; font-weight: 700; font-size: 1.3rem; color: var(--text); }
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid #F5C2C4;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active {
+      background: var(--crimson);
+      color: #FFF;
+      box-shadow: 0 2px 6px rgba(170, 21, 27, 0.22);
+    }
+
+    main { max-width: 1260px; margin: 1.5rem auto; padding: 0 1.5rem 4rem; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: slideUp 0.22s ease; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.35rem;
+    }
+    .hero-banner {
+      background: linear-gradient(125deg, #FFFFFF 0%, #FDF8EE 55%, #FDF2F2 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      padding: 2rem;
+    }
+    .hero-banner h1 { font-size: 2.05rem; line-height: 1.2; margin-bottom: 0.65rem; color: var(--text); }
+    .hero-banner p { color: var(--muted); font-size: 1rem; max-width: 820px; margin-bottom: 1.25rem; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .stat-box .num { font-family: "Newsreader", serif; font-size: 1.6rem; font-weight: 700; color: var(--crimson); line-height: 1.1; }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.2rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.15rem; }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #FFF;
+      border: 1px solid var(--crimson);
+      padding: 0.58rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: var(--crimson-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--crimson); background: var(--surface-alt); }
+    .btn-secondary.active-toggle { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); font-weight: 700; }
+
+    select, input[type="number"] {
+      padding: 0.52rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: #8A5A00;
+      border: 1px solid #F3D37A;
+    }
+    .badge-crimson { background: var(--crimson-soft); color: var(--crimson); border-color: #F5C2C4; }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: #BFDBFE; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin: 0.9rem 0;
+    }
+    .meta-item span { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+    .meta-item strong { font-size: 1.02rem; color: var(--text); }
+
+    /* Pestañas de Espectros */
+    .spec-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 0.85rem; }
+    .spec-tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .spec-tab-btn.active { background: var(--indigo); color: #FFF; border-color: var(--indigo); }
+    .spectrum-frame {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem;
+      overflow-x: auto;
+    }
+    .spectrum-svg { width: 100%; min-width: 640px; height: auto; display: block; }
+
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 0.9rem; font-size: 0.86rem; }
+    .data-table th, .data-table td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; }
+    .data-table th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+    .data-table tr:nth-child(even) td { background: #FCFBF9; }
+
+    /* Opciones SVG de Elucidación */
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .option-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface);
+      transition: all 0.16s ease;
+    }
+    .option-card:hover { border-color: var(--indigo); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .option-card.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+    .option-card.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
+
+    /* Estilos de Exámenes Teóricos */
+    .quiz-q-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      background: #FCFBF9;
+    }
+    .quiz-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.14s;
+    }
+    .quiz-choice:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .quiz-choice.selected-ok { border-color: var(--emerald); background: var(--emerald-soft); color: #065F46; font-weight: 700; }
+    .quiz-choice.selected-err { border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson); font-weight: 700; }
+    .explanation-box {
+      margin-top: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--indigo);
+      display: none;
+    }
+    .explanation-box.show { display: block; }
+
+    .feedback-banner { margin-top: 0.9rem; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 700; display: none; }
+    .feedback-banner.show { display: block; }
+    .feedback-ok { background: var(--emerald-soft); color: #065F46; border: 1px solid #A7F3D0; }
+    .feedback-err { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #FECACA; }
   </style>
 </head>
 <body>
 <header>
   <div class="nav-wrap">
-    <div class="brand">SpecLab <span>Espectroscopia Analítica · 64 Compuestos</span></div>
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <div class="brand-title">SpecLab</div>
+      </div>
+      <span class="brand-sub">Espectroscopia Analítica · UCM</span>
+    </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" data-tab="inicio" onclick="switchMainTab('inicio')">Inicio</button>
-      <button class="nav-btn" data-tab="entrenador" onclick="switchMainTab('entrenador')">Entrenador (64)</button>
+      <button class="nav-btn" data-tab="entrenador" onclick="switchMainTab('entrenador')">Elucidación (64)</button>
+      <button class="nav-btn" data-tab="tests" onclick="switchMainTab('tests')">Tests Teóricos (30)</button>
       <button class="nav-btn" data-tab="simulador" onclick="switchMainTab('simulador')">Simulador IR</button>
-      <button class="nav-btn" data-tab="guia" onclick="switchMainTab('guia')">Guía de Elucidación</button>
+      <button class="nav-btn" data-tab="guia" onclick="switchMainTab('guia')">Tablas y Guía</button>
       <button class="nav-btn" data-tab="taller" onclick="switchMainTab('taller')">Taller IHD y Masas</button>
     </nav>
   </div>
 </header>
+
 <main>
+  <!-- 1. INICIO -->
   <section id="tab-inicio" class="tab-section active">
-    <div class="card hero">
-      <h1>Plataforma Universitaria de Elucidación Estructural</h1>
-      <p style="color:var(--muted); margin:0.5rem 0 1rem;">Resuelve problemas de Química Orgánica combinando FT-IR (escala partida 4000–400 cm⁻¹), ¹H-RMN con intercambio D₂O, ¹³C-RMN, 2D HSQC y EM-EI sobre 64 compuestos con estructuras SVG.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
-        <button class="btn-primary" onclick="switchMainTab('entrenador')">Comenzar Entrenador (64)</button>
+    <div class="card hero-banner">
+      <span class="badge badge-crimson" style="margin-bottom:0.6rem;">Plataforma Docente de Química Orgánica y Analítica</span>
+      <h1>Elucidación Estructural Integrada: FT-IR, RMN 1D/2D y Masas</h1>
+      <p>Entrena la determinación de estructuras moleculares con espectros simulados de alta resolución, intercambio isotópico con D₂O, mapas bidimensionales COSY/HSQC y exámenes tipo test razonados.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.7rem;">
+        <button class="btn-primary" onclick="switchMainTab('entrenador')">Abrir Entrenador de 64 Compuestos</button>
+        <button class="btn-secondary" onclick="switchMainTab('tests')">Realizar Exámenes Tipo Test</button>
         <button class="btn-secondary" onclick="switchMainTab('simulador')">Simulador Ley de Hooke IR</button>
-        <button class="btn-secondary" onclick="switchMainTab('taller')">Calculadora IHD</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">64</div><div class="lbl">Compuestos con SVG y 5 espectros</div></div>
+        <div class="stat-box"><div class="num">30</div><div class="lbl">Preguntas de examen razonadas</div></div>
+        <div class="stat-box"><div class="num">5</div><div class="lbl">Técnicas (IR, ¹H, ¹³C, 2D, EM)</div></div>
+        <div class="stat-box"><div class="num">D₂O</div><div class="lbl">Simulación intercambio lábil</div></div>
       </div>
     </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Entrenador Multitécnica (64)</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:0.45rem;">Cada problema integra FT-IR (escala partida 4000–2000 / 2000–400 cm⁻¹), ¹H-RMN con picos lorentzianos, ¹³C-RMN / DEPT-135, 2D COSY/HSQC y EM-EI.</p>
+      </div>
+      <div class="card">
+        <h3>Exámenes Teóricos por Bloques</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:0.45rem;">Evalúa tus conocimientos en Reglas de Selección IR, Desplazamientos Químicos y Acoplamiento Spin-Spin, y Fragmentación en Masas con corrección inmediata.</p>
+      </div>
+      <div class="card">
+        <h3>Taller de Cálculo y Simulación</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:0.45rem;">Calcula el Índice de Deficiencia de Hidrógeno (IHD), verifica la Regla del Nitrógeno y visualiza el efecto isotópico C–H vs C–D en tiempo real.</p>
+      </div>
+    </div>
+
     <div class="card">
-      <h3 style="margin-bottom:0.7rem;">Acceso directo por Familia Química</h3>
+      <h3 style="margin-bottom:0.8rem;">Explorar los 64 Compuestos por Familia Funcional</h3>
       <div id="familyQuickLinks" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
     </div>
   </section>
 
+  <!-- 2. ENTRENADOR DE ELUCIDACIÓN (64 COMPUESTOS) -->
   <section id="tab-entrenador" class="tab-section">
     <div class="card">
       <div class="toolbar">
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
           <select id="familyFilter" onchange="filterMolecules()"><option value="ALL">Todas las familias (64)</option></select>
-          <select id="molSelect" onchange="loadMoleculeByIndex(parseInt(this.value,10))"></select>
+          <select id="molSelect" onchange="loadMoleculeByIndex(parseInt(this.value, 10))"></select>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
           <button class="btn-secondary" onclick="prevMolecule()">◀ Anterior</button>
           <button class="btn-secondary" onclick="randomMolecule()">🎲 Aleatorio</button>
           <button class="btn-secondary" onclick="nextMolecule()">Siguiente ▶</button>
           <button id="btnModeToggle" class="btn-secondary" onclick="toggleExamMode()">Modo Examen: ACTIVADO</button>
-          <button class="btn-primary" onclick="revealSolution()">Ver Solución</button>
+          <button class="btn-primary" onclick="revealSolution()">Revelar Estructura</button>
         </div>
       </div>
-      <span id="molBadge" class="badge badge-crimson">Problema #1 / 64</span>
-      <span id="molDifficulty" class="badge">Nivel Básico</span>
-      <h2 id="molHeaderTitle" style="margin-top:0.35rem;">Compuesto Incógnita #1</h2>
-      <div class="meta-strip">
-        <div class="meta-item"><span>Fórmula</span><strong id="molFormula">C2H6O</strong></div>
-        <div class="meta-item"><span>IHD</span><strong id="molIHD">0</strong></div>
-        <div class="meta-item"><span>Ion Molecular M⁺</span><strong id="molMass">m/z 46</strong></div>
-        <div class="meta-item"><span>Familia</span><strong id="molFamily">Alcoholes y Fenoles</strong></div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <div>
+          <span id="molBadge" class="badge badge-crimson">Problema #1 / 64</span>
+          <span id="molDifficulty" class="badge">Nivel Básico</span>
+          <h2 id="molHeaderTitle" style="margin-top:0.4rem; font-size:1.55rem;">Compuesto Incógnita #1</h2>
+        </div>
+        <div style="font-size:0.88rem; color:var(--muted); font-weight:600;">Puntuación sesión: <strong id="sessionScore" style="color:var(--emerald);">0 / 0</strong></div>
       </div>
-      <div id="revealedStructureBox" class="card" style="display:none; background:#FAF8F5; border:1px dashed var(--emerald);">
+
+      <div class="meta-strip">
+        <div class="meta-item"><span>Fórmula Molecular</span><strong id="molFormula" class="mono">C2H6O</strong></div>
+        <div class="meta-item"><span>Índice Deficiencia H (IHD)</span><strong id="molIHD">0</strong></div>
+        <div class="meta-item"><span>Ion Molecular M⁺</span><strong id="molMass" class="mono">m/z 46</strong></div>
+        <div class="meta-item"><span>Familia Química</span><strong id="molFamily">Alcoholes y Fenoles</strong></div>
+      </div>
+
+      <div id="revealedStructureBox" class="card" style="display:none; background:var(--emerald-soft); border:1.5px solid #6EE7B7;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
           <div>
-            <span class="badge" style="background:#ECFDF5; color:#065F46;">Estructura Resuelta</span>
-            <h3 id="revealedName" style="margin-top:0.3rem; color:var(--emerald);"></h3>
-            <p id="revealedIUPAC" style="color:var(--muted); font-size:0.88rem;"></p>
+            <span class="badge" style="background:#FFF; color:#065F46; border-color:#A7F3D0;">Solución Verificada</span>
+            <h3 id="revealedName" style="margin-top:0.35rem; font-size:1.4rem; color:#065F46;"></h3>
+            <p id="revealedIUPAC" style="color:#047857; font-size:0.9rem; font-weight:600;"></p>
           </div>
-          <div id="revealedSVG"></div>
+          <div id="revealedSVG" style="background:#FFF; padding:0.4rem; border-radius:8px; border:1px solid #A7F3D0;"></div>
         </div>
       </div>
+
       <div class="spec-tabs">
         <button class="spec-tab-btn active" data-spec="ir" onclick="switchSpectrum('ir')">FT-IR (4000–400 cm⁻¹)</button>
-        <button class="spec-tab-btn" data-spec="hnmr" onclick="switchSpectrum('hnmr')">¹H-RMN</button>
-        <button class="spec-tab-btn" data-spec="cnmr" onclick="switchSpectrum('cnmr')">¹³C-RMN / DEPT</button>
-        <button class="spec-tab-btn" data-spec="2d" onclick="switchSpectrum('2d')">2D HSQC</button>
-        <button class="spec-tab-btn" data-spec="ms" onclick="switchSpectrum('ms')">Masas (EM-EI)</button>
+        <button class="spec-tab-btn" data-spec="hnmr" onclick="switchSpectrum('hnmr')">¹H-RMN (400 MHz)</button>
+        <button class="spec-tab-btn" data-spec="cnmr" onclick="switchSpectrum('cnmr')">¹³C-RMN / DEPT-135</button>
+        <button class="spec-tab-btn" data-spec="2d" onclick="switchSpectrum('2d')">2D COSY / HSQC</button>
+        <button class="spec-tab-btn" data-spec="ms" onclick="switchSpectrum('ms')">Masas (EM-EI 70 eV)</button>
       </div>
-      <div id="nmrControls" style="display:none; margin-bottom:0.7rem;">
+
+      <div id="nmrControls" style="display:none; margin-bottom:0.75rem; align-items:center; gap:0.75rem; flex-wrap:wrap;">
         <button id="btnD2O" class="btn-secondary" onclick="toggleD2O()">Añadir D₂O (Intercambio -OH / -NH): OFF</button>
+        <span style="font-size:0.82rem; color:var(--muted);">Activa D₂O para comprobar qué señales desaparecen por intercambio protónico rápido.</span>
       </div>
-      <div id="spectrumCanvasContainer"></div>
+
+      <div class="spectrum-frame" id="spectrumCanvasContainer"></div>
       <div id="spectrumTableContainer"></div>
     </div>
+
     <div class="card">
-      <h3>Selecciona la estructura correspondiente</h3>
+      <h3>Identifica la estructura molecular correcta</h3>
+      <p style="color:var(--muted); font-size:0.88rem;">Compara el IHD, las bandas diagnósticas en FT-IR y la multiplicidad/integración en ¹H-RMN:</p>
       <div id="quizOptions" class="options-grid"></div>
       <div id="quizFeedback" class="feedback-banner"></div>
     </div>
   </section>
 
+  <!-- 3. EXÁMENES TEÓRICOS RAZONADOS -->
+  <section id="tab-tests" class="tab-section">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>Exámenes Teóricos de Espectroscopia (30 Preguntas)</h2>
+          <p style="color:var(--muted); font-size:0.88rem;">Selecciona un bloque temático o realiza el examen global. Cada respuesta incluye explicación detallada.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+          <select id="theoryTopicFilter" onchange="renderTheoryQuiz()">
+            <option value="ALL">Examen Global (30 preguntas)</option>
+            <option value="IR">Bloque 1: Espectroscopia Infrarroja (FT-IR)</option>
+            <option value="RMN">Bloque 2: Resonancia Magnética Nuclear (¹H y ¹³C)</option>
+            <option value="MS">Bloque 3: Espectrometría de Masas e IHD</option>
+          </select>
+          <button class="btn-secondary" onclick="renderTheoryQuiz()">Reiniciar Test</button>
+        </div>
+      </div>
+      <div id="theoryScoreBar" style="background:var(--surface-alt); padding:0.75rem 1rem; border-radius:8px; margin-bottom:1rem; font-weight:700; display:flex; justify-content:space-between;">
+        <span>Progreso del Test: <strong id="theoryAnswered">0</strong> respondidas</span>
+        <span>Aciertos: <strong id="theoryCorrect" style="color:var(--emerald);">0</strong></span>
+      </div>
+      <div id="theoryQuestionsContainer"></div>
+    </div>
+  </section>
+
+  <!-- 4. SIMULADOR VIBRACIONAL IR -->
   <section id="tab-simulador" class="tab-section">
     <div class="card">
-      <h2>Simulador Vibracional IR · Ley de Hooke</h2>
-      <div class="grid-2" style="margin-top:0.9rem;">
+      <h2>Simulador Vibracional IR · Oscilador Armónico (Ley de Hooke)</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">Explora cómo influyen la constante de fuerza del enlace ($k$) y la masa reducida ($\mu$) en el número de onda $\tilde{\nu} = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}}$.</p>
+      <div class="grid-2">
         <div>
-          <label style="font-weight:700; display:block; margin-bottom:0.35rem;">Enlace predefinido:</label>
-          <select id="bondPreset" onchange="applyBondPreset()" style="width:100%; margin-bottom:0.9rem;">
+          <label style="font-weight:700; display:block; margin-bottom:0.35rem;">Seleccionar enlace modelo:</label>
+          <select id="bondPreset" onchange="applyBondPreset()" style="width:100%; margin-bottom:1rem;">
             <option value="12,1,500">C–H sp³ (k ≈ 500 N/m)</option>
-            <option value="12,2,500">C–D deuterado (k ≈ 500 N/m)</option>
+            <option value="12,2,500">C–D deuterado (efecto isotópico, k ≈ 500 N/m)</option>
             <option value="16,1,700">O–H libre (k ≈ 700 N/m)</option>
+            <option value="14,1,640">N–H amina/amida (k ≈ 640 N/m)</option>
             <option value="12,16,1200">C=O carbonilo (k ≈ 1200 N/m)</option>
+            <option value="12,12,960">C=C alqueno (k ≈ 960 N/m)</option>
             <option value="12,12,1600">C≡C alquino (k ≈ 1600 N/m)</option>
             <option value="12,14,1800">C≡N nitrilo (k ≈ 1800 N/m)</option>
             <option value="12,35,340">C–Cl halogenuro (k ≈ 340 N/m)</option>
+            <option value="12,79,280">C–Br bromuro (k ≈ 280 N/m)</option>
           </select>
-          <div style="margin-bottom:0.7rem;"><label>Masa m₁: <strong id="valM1">12.0</strong> uma</label><input type="range" id="simM1" min="1" max="80" value="12" oninput="updateSimulator()" style="width:100%;"></div>
-          <div style="margin-bottom:0.7rem;"><label>Masa m₂: <strong id="valM2">1.0</strong> uma</label><input type="range" id="simM2" min="1" max="80" value="1" oninput="updateSimulator()" style="width:100%;"></div>
-          <div><label>Constante k: <strong id="valK">500</strong> N/m</label><input type="range" id="simK" min="200" max="2000" step="20" value="500" oninput="updateSimulator()" style="width:100%;"></div>
+          <div style="margin-bottom:0.85rem;">
+            <label>Masa atómica m₁: <strong id="valM1" class="mono">12.0</strong> uma</label>
+            <input type="range" id="simM1" min="1" max="80" step="1" value="12" oninput="updateSimulator()" style="width:100%;">
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <label>Masa atómica m₂: <strong id="valM2" class="mono">1.0</strong> uma</label>
+            <input type="range" id="simM2" min="1" max="80" step="1" value="1" oninput="updateSimulator()" style="width:100%;">
+          </div>
+          <div>
+            <label>Constante de fuerza k: <strong id="valK" class="mono">500</strong> N/m</label>
+            <input type="range" id="simK" min="200" max="2000" step="20" value="500" oninput="updateSimulator()" style="width:100%;">
+          </div>
         </div>
         <div class="card" style="background:var(--surface-alt); margin-bottom:0;">
-          <div id="simWavenumber" style="font-size:2rem; font-weight:800; color:var(--crimson);">3032 cm⁻¹</div>
-          <div id="simMu" style="font-weight:600; margin:0.3rem 0;">Masa reducida μ = 0.923 uma</div>
-          <div id="simRegion" class="badge" style="margin-bottom:0.8rem;">Región X–H</div>
+          <div style="font-size:0.78rem; color:var(--muted); font-weight:700; text-transform:uppercase;">Frecuencia de Tensión Calculada</div>
+          <div id="simWavenumber" class="mono" style="font-size:2.2rem; font-weight:800; color:var(--crimson); margin:0.25rem 0;">3032 cm⁻¹</div>
+          <div id="simMu" style="font-weight:600; margin-bottom:0.45rem;">Masa reducida μ = 0.923 uma</div>
+          <div id="simRegion" class="badge" style="margin-bottom:0.9rem;">Región de Tensión X–H</div>
           <div id="simMiniSpectrum"></div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 5. GUÍA Y TABLAS DE REFERENCIA -->
   <section id="tab-guia" class="tab-section">
     <div class="card">
-      <h2>Protocolo de Elucidación Estructural</h2>
-      <table class="data-table">
-        <thead><tr><th>Paso</th><th>Técnica</th><th>Criterio Diagnóstico</th></tr></thead>
-        <tbody>
-          <tr><td><strong>1. Fórmula e IHD</strong></td><td>EM</td><td><code>IHD = C + 1 - (H + X - N)/2</code>. Si IHD ≥ 4, anillo bencénico probable. M⁺ impar ↔ número impar de N.</td></tr>
-          <tr><td><strong>2. Grupos Funcionales</strong></td><td>FT-IR</td><td>3300 ancha (O–H), doblete 3400/3300 (NH₂), 2250–2210 (C≡N / C≡C), 1750–1650 (C=O).</td></tr>
-          <tr><td><strong>3. Entornos y Acoplamiento</strong></td><td>¹H-RMN + D₂O</td><td>δ (ppm), integración, multiplicidad (n+1) e intercambio isotópico con D₂O.</td></tr>
-          <tr><td><strong>4. Simetría</strong></td><td>¹³C-RMN / HSQC</td><td>Compara señales ¹³C con el nº de carbonos de la fórmula para detectar ejes/planos de simetría.</td></tr>
-        </tbody>
-      </table>
+      <h2>Tablas de Referencia Rápida para Elucidación</h2>
+      <div class="grid-2" style="margin-top:1rem;">
+        <div>
+          <h3>Bandas Diagnósticas en FT-IR</h3>
+          <table class="data-table">
+            <thead><tr><th>Grupo / Enlace</th><th>ν̃ (cm⁻¹)</th><th>Morfología</th></tr></thead>
+            <tbody>
+              <tr><td>O–H (alcohol/fenol)</td><td>3600–3200</td><td>Ancha e intensa (puente H)</td></tr>
+              <tr><td>O–H (ácido carboxílico)</td><td>3300–2500</td><td>Muy ancha (dímero)</td></tr>
+              <tr><td>N–H (amina 1ª / 2ª)</td><td>3500–3300</td><td>2 bandas (1ª) / 1 banda (2ª)</td></tr>
+              <tr><td>≡C–H / =C–H / –C–H</td><td>3300 / 3080 / 2950</td><td>Hibridación sp / sp² / sp³</td></tr>
+              <tr><td>C≡N / C≡C</td><td>2260–2100</td><td>Aguda (media/débil)</td></tr>
+              <tr><td>C=O (éster / cetona / amida)</td><td>1745 / 1715 / 1660</td><td>Muy intensa</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Desplazamientos Químicos ¹H y ¹³C-RMN</h3>
+          <table class="data-table">
+            <thead><tr><th>Entorno Químico</th><th>δ ¹H (ppm)</th><th>δ ¹³C (ppm)</th></tr></thead>
+            <tbody>
+              <tr><td>Alquilo R–CH₃ / R–CH₂–R</td><td>0.8 – 1.8</td><td>10 – 45</td></tr>
+              <tr><td>α a Carbonilo (CH₃–C=O)</td><td>2.0 – 2.6</td><td>25 – 45</td></tr>
+              <tr><td>α a Heteroátomo (–CH₂–O/N)</td><td>3.2 – 4.3</td><td>45 – 75</td></tr>
+              <tr><td>Olefínico (C=C–H)</td><td>4.8 – 6.8</td><td>105 – 145</td></tr>
+              <tr><td>Aromático (Ar–H)</td><td>6.6 – 8.5</td><td>115 – 160</td></tr>
+              <tr><td>Aldehído (–CHO) / Ácido (–COOH)</td><td>9.5 – 10.2 / 10 – 13</td><td>190 – 205 / 165 – 185</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- 6. TALLER DE CÁLCULO IHD Y MASAS -->
   <section id="tab-taller" class="tab-section">
     <div class="card">
-      <h2>Calculadora de IHD y Regla del Nitrógeno</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin:0.9rem 0;">
-        <label>C: <input type="number" id="calcC" value="8" min="0" oninput="calcIHD()" style="width:68px;"></label>
-        <label>H: <input type="number" id="calcH" value="8" min="0" oninput="calcIHD()" style="width:68px;"></label>
-        <label>N: <input type="number" id="calcN" value="0" min="0" oninput="calcIHD()" style="width:68px;"></label>
-        <label>O: <input type="number" id="calcO" value="2" min="0" oninput="calcIHD()" style="width:68px;"></label>
-        <label>X: <input type="number" id="calcX" value="0" min="0" oninput="calcIHD()" style="width:68px;"></label>
+      <h2>Calculadora de Índice de Deficiencia de Hidrógeno (IHD) y Patrones Isotópicos</h2>
+      <p style="color:var(--muted); margin-bottom:0.9rem;">Introduce la fórmula molecular para determinar grados de insaturación, paridad de nitrógeno y masa nominal.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin:1rem 0;">
+        <label><strong>C:</strong> <input type="number" id="calcC" value="8" min="0" max="60" oninput="calcIHD()" style="width:72px;"></label>
+        <label><strong>H:</strong> <input type="number" id="calcH" value="8" min="0" max="120" oninput="calcIHD()" style="width:72px;"></label>
+        <label><strong>N:</strong> <input type="number" id="calcN" value="0" min="0" max="20" oninput="calcIHD()" style="width:72px;"></label>
+        <label><strong>O:</strong> <input type="number" id="calcO" value="2" min="0" max="20" oninput="calcIHD()" style="width:72px;"></label>
+        <label><strong>Halógenos (Cl, Br, I, F):</strong> <input type="number" id="calcX" value="0" min="0" max="20" oninput="calcIHD()" style="width:72px;"></label>
       </div>
       <div id="ihdResultBox" class="card" style="background:var(--surface-alt); margin-bottom:0;"></div>
     </div>
   </section>
 </main>
+
 <script>
-const MOLECULES = [
+  const MOLECULES = [
   // 1-8: Alcoholes y Fenoles
   { id: 1, name: "Etanol", iupac: "Etanol", formula: "C2H6O", mass: 46, ihd: 0, family: "Alcoholes y Fenoles", diff: "Básico",
     svgType: "chain", nodes: ["CH3", "CH2", "OH"],
@@ -423,7 +794,8 @@ const MOLECULES = [
     hnmr: [{d: 7.82, int: 2, mult: "d", lab: "H-orto"}, {d: 7.51, int: 1, mult: "t", lab: "H-para"}, {d: 7.43, int: 2, mult: "t", lab: "H-meta"}, {d: 6.25, int: 2, mult: "s ancho", lab: "-CONH2", exch: true}],
     cnmr: [{d: 169.6, type: "C"}, {d: 133.4, type: "C"}, {d: 132.0, type: "CH"}, {d: 128.6, type: "CH"}, {d: 127.4, type: "CH"}],
     ms: [[121, 70, "M+ (impar)"], [105, 100, "[M-NH2]+ (Ph-C≡O+)"], [77, 82, "C6H5+"]] },
-  // 33-40: Aromáticos Sustituidos y Nitrocompuestos
+
+  // 33-40: Aromáticos y Nitrocompuestos
   { id: 33, name: "Tolueno", iupac: "Metilbenceno", formula: "C7H8", mass: 92, ihd: 4, family: "Aromáticos y Nitrocompuestos", diff: "Básico",
     svgType: "benzene_mono", sub1: "CH3",
     ir: [[3030, "m", "ν(C-H) Ar"], [2922, "m", "ν(C-H) CH3"], [1496, "s", "ν(C=C) Ar"], [728, "s", "Ar monosust."], [694, "s", "Ar"]],
@@ -651,9 +1023,106 @@ const MOLECULES = [
     cnmr: [{d: 135.8, type: "C"}, {d: 127.9, type: "C"}, {d: 124.2, type: "CH"}, {d: 122.0, type: "CH"}, {d: 120.8, type: "CH"}, {d: 119.8, type: "CH"}, {d: 111.1, type: "CH"}, {d: 102.6, type: "CH"}],
     ms: [[117, 100, "M+ (impar por 1 N, pico base)"], [90, 42, "[M-HCN]+"], [89, 30, "C7H5+"]] }
 ];
+  const THEORY_QUESTIONS = [
+  // BLOQUE IR (1-10)
+  { topic: "IR", q: "1. ¿Cuál es la condición indispensable para que un modo normal de vibración molecular sea activo en espectroscopia Infrarroja (FT-IR)?",
+    opts: ["Que cambie la polarizabilidad de la molécula durante la vibración", "Que exista una variación neta del momento dipolar eléctrico durante la vibración", "Que la molécula posea un centro de inversión", "Que la molécula tenga al menos un enlace π"],
+    ans: 1, exp: "Regla de selección IR: un modo vibracional solo absorbe radiación infrarroja si produce un cambio en el momento dipolar (∂μ/∂q ≠ 0). Por ello, moléculas homonucleares como N₂ o vibraciones simétricas de alquinos internos simétricos son inactivas en IR." },
+  { topic: "IR", q: "2. Ordena de mayor a menor número de onda (ν̃) la banda de tensión ν(C=O) de los siguientes compuestos carbonílicos:",
+    opts: ["Amida > Cetona > Éster > Cloruro de ácido", "Cloruro de ácido > Éster > Cetona > Amida", "Éster > Amida > Cloruro de ácido > Cetona", "Cetona > Cloruro de ácido > Amida > Éster"],
+    ans: 1, exp: "El efecto inductivo del Cl aumenta el carácter de doble enlace C=O (~1800 cm⁻¹), seguido del éster (~1740 cm⁻¹), cetona (~1715 cm⁻¹) y finalmente la amida (~1655 cm⁻¹), donde la fuerte resonancia del par solitario del N cede densidad electrónica hacia el oxígeno y debilita el enlace C=O." },
+  { topic: "IR", q: "3. ¿Cómo se distingue inequívocamente una amina primaria (R–NH₂) de una amina secundaria (R₂NH) en la región de 3500–3300 cm⁻¹ del espectro FT-IR?",
+    opts: ["La amina primaria presenta dos bandas (tensión asimétrica y simétrica) y la secundaria una sola banda", "La amina secundaria absorbe a 1715 cm⁻¹ y la primaria no", "La amina primaria presenta una banda muy ancha entre 3300 y 2500 cm⁻¹", "La amina secundaria muestra el doblete de Fermi a 2820 y 2720 cm⁻¹"],
+    ans: 0, exp: "El grupo –NH₂ posee dos osciladores N–H acoplados que generan dos bandas bien definidas (~3440 y ~3360 cm⁻¹), mientras que el grupo –NH de una amina secundaria solo presenta una banda única en esa región." },
+  { topic: "IR", q: "4. Un aldehído alifático o aromático presenta además del carbonilo (1730–1685 cm⁻¹) un par de bandas características a ~2820 y ~2720 cm⁻¹. ¿A qué se deben?",
+    opts: ["Tensión O–H de enolización parcial", "Tensión C–H del grupo formilo (–CHO) desdoblada por resonancia de Fermi con el sobretono de flexión", "Impurezas de agua en la celda de NaCl", "Tensión C≡N residual"],
+    ans: 1, exp: "Es el clásico doblete de Fermi (también llamado bandas de Bohlmann/aldehído) causado por el acoplamiento entre la tensión fundamental ν(C–H) del aldehído y el primer sobretono de la flexión en el plano δ(C–H) (~1390 cm⁻¹)." },
+  { topic: "IR", q: "5. En el Salicilato de Metilo (2-hidroxibenzoato de metilo), la banda ν(C=O) aparece anormalmente baja (~1680 cm⁻¹) en comparación con el benzoato de metilo (~1724 cm⁻¹). ¿Por qué?",
+    opts: ["Por impedimento estérico del grupo metilo", "Por formación de un puente de hidrógeno intramolecular (quelato de 6 miembros) que debilita el enlace C=O", "Porque el grupo OH es exclusivamente atractor inductivo", "Por efecto isotópico del deuterio"],
+    ans: 1, exp: "La quelación intramolecular entre el –OH fenólico en posición orto y el oxígeno carbonílico reduce la constante de fuerza k del enlace C=O, desplazando su absorción unos 40–45 cm⁻¹ hacia menores números de onda." },
+  { topic: "IR", q: "6. Según la Ley de Hooke, si sustituimos un enlace C–H (~3000 cm⁻¹) por un enlace C–D deuterado, ¿hacia qué valor aproximado se desplaza la banda de tensión?",
+    opts: ["~4200 cm⁻¹", "~2150–2200 cm⁻¹", "~1500 cm⁻¹", "No varía porque la constante de fuerza k es idéntica"],
+    ans: 1, exp: "La constante k apenas cambia, pero la masa reducida μ pasa de 0.923 uma (C–H) a 1.714 uma (C–D). Al dividir √(k/μ) por √(1.714/0.923) ≈ 1.36, el número de onda baja de ~3000 cm⁻¹ a ~2200 cm⁻¹." },
+  { topic: "IR", q: "7. En la región de huella dactilar (900–650 cm⁻¹), un anillo bencénico para-disustituido se caracteriza por:",
+    opts: ["Dos bandas muy intensas a ~750 y ~690 cm⁻¹", "Una única banda intensa alrededor de 800–840 cm⁻¹ (flexión fuera del plano de los 2 H adyacentes)", "Ausencia total de bandas por debajo de 1000 cm⁻¹", "Tres bandas agudas a 990, 910 y 650 cm⁻¹"],
+    ans: 1, exp: "Los patrones de flexión fuera del plano (oop) de los C–H aromáticos dependen del número de hidrógenos adyacentes: monosustituido (5 H → 2 bandas a ~750 y ~695 cm⁻¹), mientras que para-disustituido (pares de 2 H adyacentes → 1 banda intensa a ~810–840 cm⁻¹)." },
+  { topic: "IR", q: "8. ¿Por qué la ciclopentanona absorbe a ~1745 cm⁻¹ mientras que la ciclohexanona lo hace a ~1715 cm⁻¹?",
+    opts: ["Porque la ciclopentanona tiene mayor tensión angular interna, lo que aumenta el carácter s del enlace exocíclico C=O y su constante k", "Porque la ciclohexanona forma dímeros", "Porque el anillo de 5 miembros es aromático", "Por resonancia con el disolvente"],
+    ans: 0, exp: "Al cerrarse el ángulo interno C–C(=O)–C en anillos pequeños (ciclopentanona, ciclobutanona), los orbitales internos adquieren mayor carácter p y el orbital exocíclico hacia el oxígeno adquiere mayor carácter s, fortaleciendo el enlace C=O (mayor k → mayor ν̃)." },
+  { topic: "IR", q: "9. Una banda extremadamente ancha que ocupa desde 3300 hasta 2500 cm⁻¹ solapando las tensiones C–H junto a un carbonilo a ~1710 cm⁻¹ indica inequívocamente:",
+    opts: ["Un alcohol terciario diluido", "Un ácido carboxílico asociado mediante puentes de hidrógeno diméricos", "Un alquino terminal", "Un nitrilo conjugado"],
+    ans: 1, exp: "Los ácidos carboxílicos forman dímeros cíclicos muy estables por doble puente de hidrógeno en fase condensada, generando esa absorción O–H característica de 3300 a 2500 cm⁻¹." },
+  { topic: "IR", q: "10. ¿Qué diferencia en IR a un nitrilo (R–C≡N) de un alquino interno disustituido simétrico (R–C≡C–R)?",
+    opts: ["El nitrilo muestra una banda intensa/media aguda a ~2250–2220 cm⁻¹, mientras que el alquino simétrico no presenta banda de tensión C≡C", "El alquino simétrico absorbe a 3300 cm⁻¹", "El nitrilo absorbe a 1715 cm⁻¹", "Ambos son idénticos en IR"],
+    ans: 0, exp: "El triple enlace C≡N tiene un elevado momento dipolar permanente (banda aguda a ~2250 cm⁻¹), mientras que en R–C≡C–R simétrico la variación de momento dipolar es nula y la banda (~2200 cm⁻¹) está prohibida en IR." },
+
+  // BLOQUE RMN (11-22)
+  { topic: "RMN", q: "11. En ¹H-RMN, ¿por qué los protones aromáticos del benceno aparecen desapantallados a δ ≈ 7.27 ppm respecto a los alquenos (δ ≈ 5.5 ppm)?",
+    opts: ["Por la electronegatividad del carbono sp²", "Por la corriente de anillo diamagnética inducida por los electrones π deslocalizados, que refuerza a B₀ en la periferia externa del anillo", "Por acoplamiento cuadrupolar con el ¹³C", "Por intercambio con el disolvente CDCl₃"],
+    ans: 1, exp: "Anisotropía magnética: al aplicar el campo externo B₀, los 6 electrones π generan una corriente circular cuyo campo secundario B_ind se opone a B₀ en el interior del anillo pero se suma a B₀ en el exterior donde se sitúan los protones aromáticos." },
+  { topic: "RMN", q: "12. En la N,N-dimetilformamida (DMF) a temperatura ambiente, los dos grupos metilo unidos al nitrógeno aparecen como dos singletes separados (δ 2.97 y 2.88 ppm). ¿Cuál es la razón?",
+    opts: ["Uno de los metilos está unido al oxígeno", "La resonancia de amida confiere carácter parcial de doble enlace al enlace C–N, restringiendo su rotación a temperatura ambiente", "Acoplamiento escalar con el protón formilo", "Isomería cis/trans de un doble enlace C=C"],
+    ans: 1, exp: "La barrera rotacional del enlace C–N en amidas es de ~75–85 kJ/mol, lo suficientemente lenta en la escala de tiempos de RMN a 25 °C como para distinguir el metilo cis y el trans respecto al oxígeno carbonílico." },
+  { topic: "RMN", q: "13. Un compuesto de fórmula C₄H₈O₂ muestra en ¹H-RMN: un triplete a δ 1.26 ppm (3H), un singlete a δ 2.04 ppm (3H) y un cuartete a δ 4.12 ppm (2H). ¿De qué compuesto se trata?",
+    opts: ["Propanoato de metilo", "Acetato de etilo", "Ácido butanoico", "1,4-Dioxano"],
+    ans: 1, exp: "El cuartete a 4.12 ppm (2H) indica un grupo –O–CH₂– unido a un –CH₃ (triplete a 1.26 ppm), es decir, un grupo etoxilo (–OCH₂CH₃). El singlete a 2.04 ppm (3H) corresponde a CH₃–C=O, confirmando Acetato de Etilo." },
+  { topic: "RMN", q: "14. Si en el espectro anterior las señales fueran un triplete a 1.15 ppm (3H), un cuartete a 2.34 ppm (2H) y un singlete a 3.68 ppm (3H), el isómero sería:",
+    opts: ["Acetato de etilo", "Propanoato de metilo", "Butan-2-ona", "Éter dietílico"],
+    ans: 1, exp: "Aquí el singlete de 3H está a 3.68 ppm (–OCH₃ de éster metílico) y el cuartete de 2H está a 2.34 ppm (–CH₂–C=O), correspondiente al Propanoato de Metilo." },
+  { topic: "RMN", q: "15. En un experimento ¹³C-RMN DEPT-135, ¿cómo se distinguen los distintos tipos de carbonos (C, CH, CH₂, CH₃)?",
+    opts: ["Todos aparecen hacia arriba", "CH y CH₃ apuntan hacia arriba (fase positiva), CH₂ apunta hacia abajo (fase negativa) y los carbonos cuaternarios (C) no aparecen", "Solo aparecen los carbonos cuaternarios", "Los CH₂ aparecen como tripletes"],
+    ans: 1, exp: "DEPT-135 utiliza un pulso de lectura de 135° que invierte la fase de los metilenos (CH₂ hacia abajo), mantiene positivos los CH y CH₃, y suprime por completo los carbonos sin protones unidos (cuaternarios)." },
+  { topic: "RMN", q: "16. ¿Cómo se distinguen fácilmente en ¹H-RMN un alqueno cis (Z) de un alqueno trans (E)?",
+    opts: ["Por la constante de acoplamiento vecinal ³J: en trans es mayor (12–18 Hz) que en cis (6–12 Hz)", "Porque los alquenos cis no tienen señal en ¹H-RMN", "Porque el alqueno trans aparece a 10 ppm", "Por el número de carbonos en ¹³C-RMN"],
+    ans: 0, exp: "Según la ecuación de Karplus, la constante de acoplamiento vecinal alcanza su máximo cuando el ángulo diedro es de 180° (trans, J ≈ 15–16 Hz) frente a 0° (cis, J ≈ 10 Hz)." },
+  { topic: "RMN", q: "17. Al agitar una muestra de Alcohol Bencílico en CDCl₃ con una gota de D₂O y registrar de nuevo el espectro ¹H-RMN, ¿qué ocurre?",
+    opts: ["Desaparece la señal de los 5 protones aromáticos", "Desaparece la señal del protón –OH (~2.15 ppm) y surge una señal residual de HDO (~4.8 ppm)", "El singlete bencílico –CH₂– desaparece", "Se duplica la integral de todos los picos"],
+    ans: 1, exp: "Los protones unidos a heteroátomos (–OH, –NH, –SH) sufren intercambio rápido con el deuterio del D₂O (R–OH + D₂O ⇌ R–OD + HDO); como el deuterio no resuena en la frecuencia del ¹H, la señal desaparece." },
+  { topic: "RMN", q: "18. En la Piridina, ¿por qué los protones H-2 y H-6 (posiciones α al nitrógeno) aparecen tan desapantallados (δ ≈ 8.62 ppm) en comparación con el benceno?",
+    opts: ["Por el efecto inductivo y resonante del átomo de nitrógeno electronegativo que reduce la densidad electrónica en las posiciones orto/α", "Porque tienen hibridación sp³", "Por puente de hidrógeno intermolecular", "Porque el nitrógeno tiene espín I = 0"],
+    ans: 0, exp: "El nitrógeno piridínico atrae densidad electrónica tanto inductivamente (en posición α) como por resonancia (posiciones α y γ), desapantallando fuertemente a H-2,6 (8.62 ppm) y H-4 (7.68 ppm)." },
+  { topic: "RMN", q: "19. ¿Qué información directa proporciona un espectro bidimensional homonuclear ¹H–¹H COSY?",
+    opts: ["Correlación directa a un enlace (¹J) entre ¹H y ¹³C", "Correlación escalar (acoplamiento J) entre protones vecinos separados habitualmente por 2 o 3 enlaces", "La masa molecular exacta del compuesto", "Los modos vibracionales del anillo aromático"],
+    ans: 1, exp: "En un mapa COSY, la diagonal reproduce el espectro 1D y los picos de cruce (cross-peaks) fuera de la diagonal conectan protones que están acoplados entre sí." },
+  { topic: "RMN", q: "20. ¿Qué correlación muestra un espectro heteronuclear 2D HSQC (o HMQC)?",
+    opts: ["Acoplamiento entre protones separados por 4 enlaces", "Acoplamiento directo a 1 enlace (¹J_CH) entre cada protón y el carbono al que está directamente unido", "Acoplamiento a 2 y 3 enlaces con carbonos cuaternarios", "Transferencia de efecto Overhauser nuclear en el espacio"],
+    ans: 1, exp: "HSQC permite asignar cada señal de ¹H con su correspondiente carbono protonado en ¹³C; los carbonos cuaternarios no muestran picos de cruce en HSQC (para ellos se emplea HMBC)." },
+  { topic: "RMN", q: "21. En ¹³C-RMN, ¿en qué zona del espectro esperas encontrar el carbono carbonílico de una cetona saturada (como la acetona o ciclohexanona)?",
+    opts: ["10–40 ppm", "115–140 ppm", "165–178 ppm", "200–220 ppm"],
+    ans: 3, exp: "Los carbonilos de aldehídos y cetonas son los carbonos más desapantallados de la química orgánica: cetonas entre 200 y 220 ppm, y aldehídos entre 190 y 205 ppm (mientras que ésteres y ácidos aparecen más apantallados, entre 165 y 182 ppm)." },
+  { topic: "RMN", q: "22. Un patrón en la región aromática de ¹H-RMN formado por dos dobletes aparentes de 2H cada uno (sistema AA'BB', J ≈ 8.5 Hz) es diagnóstico de:",
+    opts: ["Un anillo bencénico monosustituido", "Un anillo bencénico 1,4-disustituido (para) con dos sustituyentes diferentes", "Un anillo bencénico 1,3,5-trisustituido", "Un anillo bencénico 1,2-disustituido"],
+    ans: 1, exp: "La simetría C₂v de un benceno para-disustituido con dos grupos distintos genera dos parejas de protones químicamente equivalentes (orto al grupo A y orto al grupo B), dando lugar al clásico par de dobletes de 2H cada uno." },
+
+  // BLOQUE MASAS E IHD (23-30)
+  { topic: "MS", q: "23. Según la Regla del Nitrógeno en Espectrometría de Masas (masa nominal), si un compuesto orgánico neutro con C, H, N, O presenta un ion molecular M⁺ de masa impar (por ejemplo m/z 93 o m/z 135):",
+    opts: ["No contiene nitrógeno", "Contiene un número impar de átomos de nitrógeno (1, 3, 5...)", "Contiene exactamente dos átomos de nitrógeno", "Contiene un átomo de bromo"],
+    ans: 1, exp: "Dado que el nitrógeno tiene masa par (14) pero valencia impar (3), todo compuesto neutro con un número impar de átomos de nitrógeno posee masa molecular nominal impar." },
+  { topic: "MS", q: "24. En el espectro de masas de un compuesto bromado monobromado (como el bromuro de etilo, C₂H₅Br), la región del ion molecular muestra:",
+    opts: ["Un único pico M⁺", "Dos picos (M⁺ y M+2) de intensidad prácticamente igual (relación 1:1)", "Dos picos (M⁺ y M+2) en relación 3:1", "Tres picos en relación 1:2:1"],
+    ans: 1, exp: "El bromo natural está compuesto por ⁷⁹Br (50.7 %) y ⁸¹Br (49.3 %), lo que produce un doblete isotópico M⁺ / M+2 con intensidades casi idénticas (1:1)." },
+  { topic: "MS", q: "25. Si el compuesto contiene un único átomo de cloro (como el clorobenceno, C₆H₅Cl), ¿cuál es la relación de intensidades entre los picos M⁺ y M+2?",
+    opts: ["1 : 1", "3 : 1 (debido a ³⁵Cl ~75.8 % y ³⁷Cl ~24.2 %)", "1 : 3", "9 : 6 : 1"],
+    ans: 1, exp: "La abundancia isotópica natural del cloro es aproximadamente 75.8 % de ³⁵Cl y 24.2 % de ³⁷Cl, generando una relación característica M⁺ : M+2 de 3 : 1." },
+  { topic: "MS", q: "26. ¿Qué estructura corresponde al pico base muy intenso a m/z 91 observado en el tolueno, cloruro de bencilo y alquilbencenos?",
+    opts: ["Catión fenilo (C₆H₅⁺)", "Catión tropilio aromático (C₇H₇⁺, anillo de 7 miembros con 6 electrones π)", "Catión benzoílo (Ph–C≡O⁺)", "Catión acilio (CH₃C≡O⁺)"],
+    ans: 1, exp: "El catión bencílico C₆H₅CH₂⁺ se reordena rápidamente expandiendo el anillo al catión tropilio (C₇H₇⁺, m/z 91), altamente estabilizado por aromaticidad Hückel (6 e⁻ π)." },
+  { topic: "MS", q: "27. ¿Qué fragmento diagnóstico a m/z 105 aparece como pico base en benzaldehído, acetofenona, ácido benzoico y benzoato de metilo?",
+    opts: ["Catión tropilio (C₇H₇⁺)", "Catión benzoílo (C₆H₅–C≡O⁺) por ruptura α al carbonilo", "Catión fenilo (C₆H₅⁺)", "Ion molecular del xileno"],
+    ans: 1, exp: "La ruptura homolítica α al grupo carbonilo aromático (pérdida de •H, •CH₃, •OH o •OCH₃) conduce al ion acilio aromático Ph–C≡O⁺ de m/z 105, que posteriormente pierde CO (28 uma) para dar m/z 77 (C₆H₅⁺)." },
+  { topic: "MS", q: "28. Calcula el Índice de Deficiencia de Hidrógeno (IHD) para un compuesto de fórmula molecular C₈H₉NO₂ (como el Paracetamol):",
+    opts: ["4", "5", "6", "3"],
+    ans: 1, exp: "IHD = C + 1 − (H + X − N)/2 = 8 + 1 − (9 + 0 − 1)/2 = 9 − 4 = 5 (4 insaturaciones del anillo aromático + 1 del doble enlace C=O de la amida)." },
+  { topic: "MS", q: "29. En la fragmentación de alcoholes alifáticos primarios (como etanol o 1-butanol), la ruptura en posición α respecto al oxígeno produce un pico muy intenso a:",
+    opts: ["m/z 31 (CH₂=OH⁺)", "m/z 43 (CH₃C≡O⁺)", "m/z 77 (C₆H₅⁺)", "m/z 91 (C₇H₇⁺)"],
+    ans: 0, exp: "La ruptura α del enlace C1–C2 expulsa un radical alquilo y deja el catión oximetileno estabilizado por resonancia CH₂=OH⁺ (m/z 31)." },
+  { topic: "MS", q: "30. En la Aspirina (ácido acetilsalicílico, M⁺ = 180), se observa una pérdida inicial de 42 uma (m/z 138) seguida de pérdida de 18 uma (m/z 120). ¿A qué corresponden esas pérdidas neutras?",
+    opts: ["Pérdida de cetena (CH₂=C=O, 42 uma) y posterior pérdida de agua (H₂O, 18 uma) por efecto orto", "Pérdida de CO₂ y N₂", "Pérdida de propano y metano", "Pérdida de HCl y CO"],
+    ans: 0, exp: "Los ésteres fenólicos de acetato eliminan fácilmente cetena neutra (C₂H₂O = 42 uma) regenerando ácido salicílico (m/z 138), el cual sufre deshidratación intramolecular asistida por el grupo –COOH vecino (efecto orto, −18 uma) dando m/z 120." }
+];
 
 function renderMoleculeSVG(mol, width = 220, height = 145) {
-  const stroke = "#1C2331", accent = "#AA151B", hetero = "#1E3A8A";
+  const stroke = "#1A202C", accent = "#AA151B", hetero = "#1E3A8A";
   const colorLabel = (txt) => !txt ? stroke : (txt.includes("O") || txt.includes("Br") || txt.includes("Cl") ? accent : (txt.includes("N") ? hetero : stroke));
   let shapes = "";
   const cx = width / 2, cy = height / 2;
@@ -708,6 +1177,7 @@ function renderMoleculeSVG(mol, width = 220, height = 145) {
 }
 
 let filteredMols = [...MOLECULES], currentIdx = 0, currentSpec = "ir", d2oActive = false, examMode = true;
+let sessionCorrect = 0, sessionTotal = 0, theoryAnsCount = 0, theoryOkCount = 0;
 
 function switchMainTab(tabId) {
   document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
@@ -728,7 +1198,11 @@ function initApp() {
     btn.onclick = () => { famSel.value = fam; filterMolecules(); switchMainTab("entrenador"); };
     quickDiv.appendChild(btn);
   });
-  populateMolDropdown(); loadMoleculeByIndex(0); updateSimulator(); calcIHD();
+  populateMolDropdown();
+  loadMoleculeByIndex(0);
+  renderTheoryQuiz();
+  updateSimulator();
+  calcIHD();
 }
 
 function populateMolDropdown() {
@@ -808,21 +1282,27 @@ function renderCurrentSpectrum() {
 
   if (currentSpec === "ir") {
     const mapX = (wn) => wn >= 2000 ? 55 + ((4000 - wn) / 2000) * 240 : 295 + ((2000 - wn) / 1600) * 375;
-    let paths = `<path d="M 55 42`;
-    [...mol.ir].sort((a, b) => b[0] - a[0]).forEach(([wn, inten]) => {
-      const x = mapX(wn), depth = inten.includes("s") ? 215 : (inten.includes("m") ? 145 : 85), w = inten.includes("vbr") ? 36 : (inten.includes("br") ? 22 : 7);
-      paths += ` L ${x - w} 44 Q ${x} ${44 + depth} ${x + w} 44`;
-    });
-    paths += ` L 670 42" fill="none" stroke="#1C2331" stroke-width="2"/>`;
+    let dPath = "";
+    for (let x = 55; x <= 670; x += 1.5) {
+      const wn = x <= 295 ? 4000 - ((x - 55) / 240) * 2000 : 2000 - ((x - 295) / 375) * 1600;
+      let abs = 0.03;
+      mol.ir.forEach(([bandWn, inten]) => {
+        const amp = inten.includes("s") ? 0.85 : (inten.includes("m") ? 0.55 : 0.28);
+        const gamma = inten.includes("vbr") ? 190 : (inten.includes("br") ? 95 : 18);
+        abs += amp / (1 + Math.pow((wn - bandWn) / gamma, 2));
+      });
+      const y = 40 + Math.min(0.92, abs) * 220;
+      dPath += (x === 55 ? `M ${x} ${y.toFixed(1)}` : ` L ${x} ${y.toFixed(1)}`);
+    }
     let ticks = "";
     [4000, 3500, 3000, 2500, 2000, 1800, 1600, 1400, 1200, 1000, 800, 600, 400].forEach(wn => {
-      const x = mapX(wn); ticks += `<line x1="${x}" y1="265" x2="${x}" y2="272" stroke="#5C6470"/><text x="${x}" y="286" text-anchor="middle" font-size="10.5" fill="#5C6470">${wn}</text>`;
+      const x = mapX(wn); ticks += `<line x1="${x}" y1="265" x2="${x}" y2="272" stroke="#5A6475"/><text x="${x}" y="286" text-anchor="middle" font-size="10.5" fill="#5A6475">${wn}</text>`;
     });
-    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 305"><rect x="55" y="25" width="615" height="240" fill="#FAF8F5" stroke="#CBD5E1"/><line x1="295" y1="25" x2="295" y2="265" stroke="#AA151B" stroke-dasharray="4,3"/><text x="295" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#AA151B">Cambio escala (2000 cm⁻¹)</text><text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Transmitancia (%T)</text><text x="360" y="301" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Número de onda ν̃ (cm⁻¹)</text>${ticks}${paths}</svg>`;
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 305"><rect x="55" y="25" width="615" height="240" fill="#FAF8F5" stroke="#CBD5E1"/><line x1="295" y1="25" x2="295" y2="265" stroke="#AA151B" stroke-dasharray="4,3"/><text x="295" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#AA151B">Cambio escala (2000 cm⁻¹)</text><text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">Transmitancia (%T)</text><text x="360" y="301" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">Número de onda ν̃ (cm⁻¹)</text>${ticks}<path d="${dPath}" fill="none" stroke="#1A202C" stroke-width="1.9"/></svg>`;
     tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>Banda (cm⁻¹)</th><th>Intensidad</th><th>Asignación</th></tr></thead><tbody>${mol.ir.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${examMode ? "Grupo funcional a identificar" : r[2]}</td></tr>`).join("")}</tbody></table>`;
   } else if (currentSpec === "hnmr") {
     const mapX = (ppm) => 660 - (ppm / 12.5) * 600;
-    let peaks = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1C2331" stroke-width="1.8"/>`;
+    let peaks = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1A202C" stroke-width="1.8"/>`;
     const xSol = mapX(7.26);
     peaks += `<line x1="${xSol}" y1="250" x2="${xSol}" y2="225" stroke="#94A3B8" stroke-width="1.3"/><text x="${xSol}" y="220" text-anchor="middle" font-size="9" fill="#64748B">CDCl₃</text>`;
     mol.hnmr.forEach(sig => {
@@ -835,28 +1315,28 @@ function renderCurrentSpectrum() {
       peaks += `<text x="${x}" y="${244-h}" text-anchor="middle" font-size="10" font-weight="700" fill="#AA151B">${sig.int}H</text>`;
     });
     let ticks = "";
-    for (let p = 0; p <= 12; p++) { const x = mapX(p); ticks += `<line x1="${x}" y1="250" x2="${x}" y2="257" stroke="#5C6470"/><text x="${x}" y="272" text-anchor="middle" font-size="10.5" fill="#5C6470">${p}</text>`; }
-    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Desplazamiento Químico δ (ppm) · ¹H-RMN</text>${ticks}${peaks}</svg>`;
+    for (let p = 0; p <= 12; p++) { const x = mapX(p); ticks += `<line x1="${x}" y1="250" x2="${x}" y2="257" stroke="#5A6475"/><text x="${x}" y="272" text-anchor="middle" font-size="10.5" fill="#5A6475">${p}</text>`; }
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">Desplazamiento Químico δ (ppm) · ¹H-RMN</text>${ticks}${peaks}</svg>`;
     tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>δ (ppm)</th><th>Integración</th><th>Multiplicidad</th><th>Estado D₂O / Asignación</th></tr></thead><tbody>${mol.hnmr.map(s => `<tr><td><strong>${s.d.toFixed(2)}</strong></td><td>${s.int}H</td><td>${s.mult}</td><td>${s.exch ? (d2oActive ? "<span style='color:#AA151B;font-weight:700;'>Desaparece con D₂O</span>" : "Intercambiable con D₂O") : (examMode ? "Señal no lábil" : s.lab)}</td></tr>`).join("")}</tbody></table>`;
   } else if (currentSpec === "cnmr") {
     const mapX = (ppm) => 660 - (ppm / 225) * 600;
-    let peaks = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1C2331" stroke-width="1.8"/>`;
+    let peaks = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1A202C" stroke-width="1.8"/>`;
     mol.cnmr.forEach(c => { const x = mapX(c.d), h = c.type === "C" ? 110 : 175; peaks += `<line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="#0F766E" stroke-width="2.2"/><text x="${x}" y="${244-h}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">${c.type}</text>`; });
     let ticks = "";
-    for (let p = 0; p <= 220; p += 20) { const x = mapX(p); ticks += `<line x1="${x}" y1="250" x2="${x}" y2="257" stroke="#5C6470"/><text x="${x}" y="272" text-anchor="middle" font-size="10.5" fill="#5C6470">${p}</text>`; }
-    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Desplazamiento Químico δ (ppm) · ¹³C-RMN Desacoplado</text>${ticks}${peaks}</svg>`;
+    for (let p = 0; p <= 220; p += 20) { const x = mapX(p); ticks += `<line x1="${x}" y1="250" x2="${x}" y2="257" stroke="#5A6475"/><text x="${x}" y="272" text-anchor="middle" font-size="10.5" fill="#5A6475">${p}</text>`; }
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">Desplazamiento Químico δ (ppm) · ¹³C-RMN Desacoplado</text>${ticks}${peaks}</svg>`;
     tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>δ ¹³C (ppm)</th><th>DEPT-135</th><th>Entorno Químico</th></tr></thead><tbody>${mol.cnmr.map(c => `<tr><td><strong>${c.d.toFixed(1)}</strong></td><td>${c.type === "C" ? "Ausente (C cuaternario)" : (c.type === "CH2" ? "Negativa (CH₂)" : "Positiva (" + c.type + ")")}</td><td>${c.d > 160 ? "Carbonilo / heteroaromático" : (c.d > 105 ? "Carbono sp²" : "Carbono sp³")}</td></tr>`).join("")}</tbody></table>`;
   } else if (currentSpec === "2d") {
     const mapHX = (ppm) => 630 - (ppm / 11) * 540, mapCY = (ppm) => 30 + (ppm / 210) * 210;
     let dots = "";
-    mol.hnmr.filter(h => !h.exch).forEach((h, idx) => { const cMatch = mol.cnmr[idx % mol.cnmr.length], cx = mapHX(h.d), cy = mapCY(cMatch.d); dots += `<circle cx="${cx}" cy="${cy}" r="6" fill="#AA151B" opacity="0.82"/><text x="${cx+9}" y="${cy+4}" font-size="9.5" fill="#1C2331">(${h.d.toFixed(1)}, ${cMatch.d.toFixed(0)})</text>`; });
-    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="90" y="25" width="540" height="225" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">F2: δ ¹H (ppm) · Mapa 2D HSQC (¹J_CH)</text><text x="25" y="140" transform="rotate(-90 25 140)" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">F1: δ ¹³C (ppm)</text>${dots}</svg>`;
-    tableDiv.innerHTML = `<p style="padding:0.6rem; font-size:0.88rem; color:var(--muted);">Cada punto rojo representa un acoplamiento directo C–H a 1 enlace en HSQC.</p>`;
+    mol.hnmr.filter(h => !h.exch).forEach((h, idx) => { const cMatch = mol.cnmr[idx % mol.cnmr.length], cx = mapHX(h.d), cy = mapCY(cMatch.d); dots += `<circle cx="${cx}" cy="${cy}" r="6" fill="#AA151B" opacity="0.82"/><text x="${cx+9}" y="${cy+4}" font-size="9.5" fill="#1A202C">(${h.d.toFixed(1)}, ${cMatch.d.toFixed(0)})</text>`; });
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="90" y="25" width="540" height="225" fill="#FAF8F5" stroke="#CBD5E1"/><text x="360" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">F2: δ ¹H (ppm) · Mapa 2D HSQC (¹J_CH)</text><text x="25" y="140" transform="rotate(-90 25 140)" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">F1: δ ¹³C (ppm)</text>${dots}</svg>`;
+    tableDiv.innerHTML = `<p style="padding:0.6rem; font-size:0.88rem; color:var(--muted);">Cada pico de cruce rojo representa un acoplamiento directo C–H a 1 enlace en HSQC.</p>`;
   } else if (currentSpec === "ms") {
     const maxMz = Math.max(mol.mass + 15, 120), mapX = (mz) => 65 + (mz / maxMz) * 595;
-    let bars = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1C2331" stroke-width="1.8"/>`;
-    mol.ms.forEach(([mz, abund]) => { const x = mapX(mz), h = (abund / 100) * 195; bars += `<line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="${abund === 100 ? "#AA151B" : "#1C2331"}" stroke-width="3"/><text x="${x}" y="${244-h}" text-anchor="middle" font-size="10" font-weight="700" fill="#1C2331">${mz}</text>`; });
-    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="20" y="140" transform="rotate(-90 20 140)" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Abundancia (%)</text><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2331">Relación masa/carga (m/z) · EM-EI</text>${bars}</svg>`;
+    let bars = `<line x1="55" y1="250" x2="665" y2="250" stroke="#1A202C" stroke-width="1.8"/>`;
+    mol.ms.forEach(([mz, abund]) => { const x = mapX(mz), h = (abund / 100) * 195; bars += `<line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="${abund === 100 ? "#AA151B" : "#1A202C"}" stroke-width="3"/><text x="${x}" y="${244-h}" text-anchor="middle" font-size="10" font-weight="700" fill="#1A202C">${mz}</text>`; });
+    container.innerHTML = `<svg class="spectrum-svg" viewBox="0 0 700 295"><rect x="55" y="20" width="610" height="230" fill="#FAF8F5" stroke="#CBD5E1"/><text x="20" y="140" transform="rotate(-90 20 140)" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">Abundancia (%)</text><text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#1A202C">Relación masa/carga (m/z) · EM-EI</text>${bars}</svg>`;
     tableDiv.innerHTML = `<table class="data-table"><thead><tr><th>Fragmento m/z</th><th>Abundancia (%)</th><th>Interpretación</th></tr></thead><tbody>${mol.ms.map(f => `<tr><td><strong>${f[0]}</strong></td><td>${f[1]} %</td><td>${examMode && !f[2].includes("M+") ? "Fragmento diagnóstico" : f[2]}</td></tr>`).join("")}</tbody></table>`;
   }
 }
@@ -872,8 +1352,54 @@ function buildQuizOptions(correctMol) {
 function checkQuizAnswer(el, isCorrect, correctName, formula) {
   const fb = document.getElementById("quizFeedback");
   document.querySelectorAll(".option-card").forEach(c => c.classList.remove("correct", "wrong"));
-  if (isCorrect) { el.classList.add("correct"); fb.className = "feedback-banner feedback-ok show"; fb.textContent = `¡Correcto! La estructura corresponde a ${correctName} (${formula}).`; revealSolution(); }
-  else { el.classList.add("wrong"); fb.className = "feedback-banner feedback-err show"; fb.textContent = `Incorrecto. Revisa la fórmula molecular (${formula}), el IHD y los grupos funcionales.`; }
+  sessionTotal++;
+  if (isCorrect) {
+    sessionCorrect++;
+    el.classList.add("correct");
+    fb.className = "feedback-banner feedback-ok show";
+    fb.textContent = `¡Correcto! La estructura corresponde a ${correctName} (${formula}).`;
+    revealSolution();
+  } else {
+    el.classList.add("wrong");
+    fb.className = "feedback-banner feedback-err show";
+    fb.textContent = `Incorrecto. Revisa la fórmula molecular (${formula}), el IHD y las bandas diagnósticas.`;
+  }
+  document.getElementById("sessionScore").textContent = `${sessionCorrect} / ${sessionTotal}`;
+}
+
+function renderTheoryQuiz() {
+  const filter = document.getElementById("theoryTopicFilter").value;
+  const list = filter === "ALL" ? THEORY_QUESTIONS : THEORY_QUESTIONS.filter(q => q.topic === filter);
+  theoryAnsCount = 0; theoryOkCount = 0;
+  document.getElementById("theoryAnswered").textContent = "0";
+  document.getElementById("theoryCorrect").textContent = "0";
+  const container = document.getElementById("theoryQuestionsContainer");
+  container.innerHTML = list.map((item, idx) => `
+    <div class="quiz-q-card" id="tq-${idx}" data-answered="0">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span class="badge badge-indigo">Bloque ${item.topic}</span>
+      </div>
+      <div style="font-weight:700; font-size:0.98rem; margin-bottom:0.55rem;">${item.q}</div>
+      ${item.opts.map((opt, oIdx) => `<button class="quiz-choice" onclick="answerTheory(${idx}, ${oIdx}, ${item.ans})">${String.fromCharCode(65 + oIdx)}) ${opt}</button>`).join("")}
+      <div class="explanation-box" id="exp-${idx}"><strong>Razonamiento:</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+}
+
+function answerTheory(qIdx, chosen, correct) {
+  const card = document.getElementById(`tq-${qIdx}`);
+  if (card.dataset.answered === "1") return;
+  card.dataset.answered = "1";
+  theoryAnsCount++;
+  const btns = card.querySelectorAll(".quiz-choice");
+  btns.forEach((b, i) => {
+    if (i === correct) b.classList.add("selected-ok");
+    else if (i === chosen) b.classList.add("selected-err");
+  });
+  if (chosen === correct) theoryOkCount++;
+  document.getElementById("theoryAnswered").textContent = theoryAnsCount;
+  document.getElementById("theoryCorrect").textContent = theoryOkCount;
+  document.getElementById(`exp-${qIdx}`).classList.add("show");
 }
 
 function applyBondPreset() {
@@ -890,7 +1416,7 @@ function updateSimulator() {
   document.getElementById("simMu").textContent = `Masa reducida μ = ${mu.toFixed(3)} uma`;
   document.getElementById("simRegion").textContent = wn >= 2500 ? "Región X–H (4000–2500 cm⁻¹)" : (wn >= 2000 ? "Región Triples Enlaces (2500–2000 cm⁻¹)" : (wn >= 1500 ? "Región Dobles Enlaces (2000–1500 cm⁻¹)" : "Huella Dactilar (< 1500 cm⁻¹)"));
   const clamped = Math.max(400, Math.min(4000, wn)), x = 20 + ((4000 - clamped) / 3600) * 260;
-  document.getElementById("simMiniSpectrum").innerHTML = `<svg width="100%" height="75" viewBox="0 0 300 75"><rect x="20" y="5" width="260" height="50" fill="#FAF8F5" stroke="#CBD5E1"/><path d="M 20 12 L ${x-6} 12 Q ${x} 52 ${x+6} 12 L 280 12" fill="none" stroke="#AA151B" stroke-width="2.2"/><text x="20" y="68" font-size="9" fill="#5C6470">4000</text><text x="150" y="68" text-anchor="middle" font-size="9" fill="#5C6470">2000 cm⁻¹</text><text x="280" y="68" text-anchor="end" font-size="9" fill="#5C6470">400</text></svg>`;
+  document.getElementById("simMiniSpectrum").innerHTML = `<svg width="100%" height="75" viewBox="0 0 300 75"><rect x="20" y="5" width="260" height="50" fill="#FAF8F5" stroke="#CBD5E1"/><path d="M 20 12 L ${x-6} 12 Q ${x} 52 ${x+6} 12 L 280 12" fill="none" stroke="#AA151B" stroke-width="2.2"/><text x="20" y="68" font-size="9" fill="#5A6475">4000</text><text x="150" y="68" text-anchor="middle" font-size="9" fill="#5A6475">2000 cm⁻¹</text><text x="280" y="68" text-anchor="end" font-size="9" fill="#5A6475">400</text></svg>`;
 }
 
 function calcIHD() {
@@ -909,4 +1435,3 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 </html>
-                                 
